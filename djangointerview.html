@@ -1,0 +1,3705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Django & DRF — 100 Interview Questions</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --django-green: #44b78b;
+    --drf-orange: #f97316;
+    --accent-blue: #38bdf8;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --tag-bg: #0f2027;
+    --q-num: #2d3d55;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0f1e38 50%, #0a1a0f 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(68,183,139,0.12) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .header-badge {
+    display: inline-flex; gap:12px; align-items:center;
+    background: rgba(68,183,139,0.08);
+    border: 1px solid rgba(68,183,139,0.25);
+    border-radius: 100px;
+    padding: 6px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--django-green);
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  h1 .green { color: var(--django-green); }
+  h1 .orange { color: var(--drf-orange); }
+  .header-sub {
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 560px;
+    margin: 0 auto 36px;
+  }
+  .stats-row {
+    display: flex; justify-content:center; gap:40px; flex-wrap:wrap;
+  }
+  .stat {
+    text-align:center;
+  }
+  .stat-num {
+    font-family:'Syne',sans-serif; font-size:2rem; font-weight:800;
+    line-height:1;
+  }
+  .stat-label {
+    font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--text-muted); margin-top:4px;
+  }
+
+  /* ── NAV TABS ── */
+  .tabs {
+    position: sticky; top:0; z-index:100;
+    background: rgba(10,14,26,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content:center; gap:0;
+    padding: 0 20px;
+  }
+  .tab-btn {
+    background:none; border:none; cursor:pointer;
+    font-family:'Syne',sans-serif; font-size:13px; font-weight:700;
+    letter-spacing:1px; text-transform:uppercase;
+    color:var(--text-muted);
+    padding: 18px 28px;
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+  }
+  .tab-btn:hover { color:var(--text); }
+  .tab-btn.active-django { color:var(--django-green); border-color:var(--django-green); }
+  .tab-btn.active-drf { color:var(--drf-orange); border-color:var(--drf-orange); }
+
+  /* ── MAIN ── */
+  main { max-width: 960px; margin:0 auto; padding: 0 24px 80px; }
+
+  /* ── SECTION ── */
+  .section { display:none; }
+  .section.active { display:block; }
+
+  .section-header {
+    padding: 56px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .section-tag {
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px; letter-spacing:2px;
+    text-transform:uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    display:inline-block; margin-bottom:12px;
+  }
+  .django-tag { background:rgba(68,183,139,0.1); color:var(--django-green); border:1px solid rgba(68,183,139,0.2); }
+  .drf-tag { background:rgba(249,115,22,0.1); color:var(--drf-orange); border:1px solid rgba(249,115,22,0.2); }
+  .section-title {
+    font-family:'Syne',sans-serif; font-size:2.2rem; font-weight:800;
+  }
+  .section-desc { color:var(--text-muted); margin-top:8px; font-size:14px; }
+
+  /* ── CATEGORY DIVIDER ── */
+  .cat-divider {
+    display:flex; align-items:center; gap:16px;
+    margin: 48px 0 24px;
+  }
+  .cat-label {
+    font-family:'Syne',sans-serif; font-size:11px; font-weight:700;
+    letter-spacing:2px; text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .cat-django { color:var(--django-green); }
+  .cat-drf { color:var(--drf-orange); }
+  .cat-line { flex:1; height:1px; background:var(--border); }
+
+  /* ── Q&A CARD ── */
+  .qa-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow:hidden;
+    transition: border-color .2s;
+  }
+  .qa-card:hover { border-color: #2d4a70; }
+  .qa-header {
+    display:flex; align-items:flex-start; gap:16px;
+    padding: 20px 22px;
+    cursor: pointer;
+    user-select:none;
+  }
+  .q-num {
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px; font-weight:500;
+    color:var(--text-muted);
+    background:var(--q-num);
+    padding: 3px 8px; border-radius:4px;
+    white-space:nowrap; margin-top:2px;
+    flex-shrink:0;
+  }
+  .q-text {
+    font-family:'Syne',sans-serif;
+    font-weight:600; font-size:15px;
+    flex:1; line-height:1.5;
+  }
+  .q-toggle {
+    width:24px; height:24px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; margin-top:1px;
+    font-size:14px;
+    transition: all .3s;
+  }
+  .django-toggle { background:rgba(68,183,139,0.1); color:var(--django-green); }
+  .drf-toggle { background:rgba(249,115,22,0.1); color:var(--drf-orange); }
+  .qa-card.open .q-toggle { transform:rotate(45deg); }
+
+  .qa-body {
+    display:none;
+    border-top: 1px solid var(--border);
+    padding: 22px 22px 22px 62px;
+    background: var(--surface2);
+  }
+  .qa-card.open .qa-body { display:block; }
+  .qa-body p { color:var(--text); margin-bottom:10px; }
+  .qa-body p:last-child { margin-bottom:0; }
+  .qa-body code {
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    background:#0d1824;
+    color:#a5f3c0;
+    padding:2px 7px; border-radius:4px;
+  }
+  .qa-body pre {
+    background:#080f1a;
+    border: 1px solid #1a2d45;
+    border-radius:8px;
+    padding:16px 18px;
+    margin: 12px 0;
+    overflow-x:auto;
+  }
+  .qa-body pre code {
+    background:none; padding:0; color:#7dd3fc;
+    font-size:12.5px; line-height:1.7;
+  }
+  .qa-body ul, .qa-body ol {
+    padding-left:20px; color:var(--text);
+    margin: 8px 0;
+  }
+  .qa-body li { margin-bottom:5px; }
+  .qa-body strong { color:var(--accent-blue); font-weight:500; }
+  .tip-box {
+    background:rgba(56,189,248,0.06);
+    border-left:3px solid var(--accent-blue);
+    border-radius:0 6px 6px 0;
+    padding:10px 14px;
+    margin-top:12px;
+    font-size:13.5px;
+    color:#94d8f5;
+  }
+
+  /* ── EXPAND ALL ── */
+  .controls {
+    display:flex; justify-content:flex-end; gap:10px;
+    padding: 16px 0 8px;
+  }
+  .ctrl-btn {
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px; letter-spacing:1px; text-transform:uppercase;
+    background:transparent;
+    border-radius:6px; padding:7px 14px;
+    cursor:pointer; transition: all .2s;
+    border: 1px solid var(--border);
+    color:var(--text-muted);
+  }
+  .ctrl-btn:hover { color:var(--text); border-color:#4a6080; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top:1px solid var(--border);
+    text-align:center; padding:32px 24px;
+    color:var(--text-muted); font-size:12px;
+  }
+
+  @media(max-width:600px){
+    header { padding:40px 20px 36px; }
+    h1 { font-size:1.8rem; }
+    .qa-body { padding-left:22px; }
+    .stats-row { gap:24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">✦ 2026 Edition &nbsp;·&nbsp; 200 Questions Total</div>
+  <h1><span class="green">Django</span> &amp; <span class="orange">DRF</span><br>Interview Masterclass</h1>
+  <p class="header-sub">100 Django + 100 DRF questions with detailed answers — from fundamentals to senior-level scenarios.</p>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num" style="color:var(--django-green)">100</div><div class="stat-label">Django Questions</div></div>
+    <div class="stat"><div class="stat-num" style="color:var(--drf-orange)">100</div><div class="stat-label">DRF Questions</div></div>
+    <div class="stat"><div class="stat-num" style="color:var(--accent-blue)">8</div><div class="stat-label">Topic Categories</div></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active-django" onclick="showSection('django',this)">🟢 Django (100)</button>
+  <button class="tab-btn" onclick="showSection('drf',this)">🟠 DRF (100)</button>
+</nav>
+
+<main>
+
+<!-- ════════════════════════════════════════
+     DJANGO SECTION
+════════════════════════════════════════ -->
+<div class="section active" id="section-django">
+  <div class="section-header">
+    <span class="section-tag django-tag">Django Framework</span>
+    <h2 class="section-title">100 Django Interview Questions</h2>
+    <p class="section-desc">Covers MVT architecture, ORM, migrations, views, templates, middleware, signals, security, caching, async, and deployment.</p>
+  </div>
+  <div class="controls">
+    <button class="ctrl-btn" onclick="toggleAll('django',true)">Expand All</button>
+    <button class="ctrl-btn" onclick="toggleAll('django',false)">Collapse All</button>
+  </div>
+
+  <!-- ── BASICS ── -->
+  <div class="cat-divider"><span class="cat-label cat-django">◈ Basics &amp; Architecture</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-01</span>
+      <span class="q-text">What is Django and why is it called a "batteries-included" framework?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Django is a high-level Python web framework that encourages rapid development and clean, pragmatic design. It was created by Adrian Holovaty and Simon Willison and first released in 2005.</p>
+      <p>It is called "batteries-included" because it ships with a vast set of built-in tools: an ORM, admin interface, authentication system, form handling, CSRF protection, template engine, session management, URL routing, and more — all without requiring third-party packages.</p>
+      <div class="tip-box">💡 Django follows DRY (Don't Repeat Yourself) and explicit-over-implicit principles, making it ideal for building production-ready apps quickly.</div>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-02</span>
+      <span class="q-text">Explain the MVT architecture in Django.</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Django follows the <strong>Model-View-Template (MVT)</strong> pattern:</p>
+      <ul>
+        <li><strong>Model</strong> — Defines the data structure and handles database interactions (maps to a table).</li>
+        <li><strong>View</strong> — Contains business logic; receives HTTP requests, queries models, and returns HTTP responses.</li>
+        <li><strong>Template</strong> — Handles the presentation layer (HTML + Django template language).</li>
+      </ul>
+      <p>The Django framework itself acts as the Controller, routing URLs to the appropriate view.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-03</span>
+      <span class="q-text">What is the difference between a Django project and a Django app?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>A <strong>project</strong> is the entire web application — it contains global settings, URL configurations, and references to all apps. It is created with <code>django-admin startproject</code>.</p>
+      <p>An <strong>app</strong> is a self-contained module within a project that handles a specific functionality (e.g., blog, authentication, payments). Created with <code>python manage.py startapp</code>.</p>
+      <div class="tip-box">💡 Best practice: apps should be reusable and focused on a single responsibility.</div>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-04</span>
+      <span class="q-text">What is the role of manage.py?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>manage.py</code> is a command-line utility auto-generated in every Django project. It wraps <code>django-admin</code> and sets the <code>DJANGO_SETTINGS_MODULE</code> environment variable pointing to your project's <code>settings.py</code>.</p>
+      <p>Common commands: <code>runserver</code>, <code>makemigrations</code>, <code>migrate</code>, <code>createsuperuser</code>, <code>shell</code>, <code>test</code>, <code>collectstatic</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-05</span>
+      <span class="q-text">How does Django's URL routing work?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Django processes incoming HTTP requests through a URL dispatcher. The <code>urls.py</code> file maps URL patterns to view functions/classes using <code>path()</code> or <code>re_path()</code>.</p>
+      <pre><code>from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('articles/&lt;int:pk&gt;/', views.ArticleDetail.as_view()),
+    path('articles/', views.ArticleList.as_view()),
+]</code></pre>
+      <p>Django searches the <code>urlpatterns</code> list in order and calls the first matching view.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-06</span>
+      <span class="q-text">What are Django settings and how do you manage multiple environments?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Django settings are Python variables that configure the framework (databases, installed apps, middleware, etc.). For multiple environments, best practices include:</p>
+      <ul>
+        <li>Splitting into <code>base.py</code>, <code>development.py</code>, <code>production.py</code></li>
+        <li>Using <code>django-environ</code> or <code>python-decouple</code> to load secrets from <code>.env</code> files</li>
+        <li>Setting <code>DJANGO_SETTINGS_MODULE</code> per environment</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-07</span>
+      <span class="q-text">Explain Django's request-response lifecycle.</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>The lifecycle is: Browser → Django WSGI/ASGI server → Middleware (request phase) → URL resolver → View → Model (DB) → Template → Middleware (response phase) → Browser.</p>
+      <ol>
+        <li>Request arrives at the WSGI/ASGI server</li>
+        <li>Passes through middleware stack (top-down)</li>
+        <li>URL dispatcher matches pattern and calls view</li>
+        <li>View processes logic, queries DB via ORM</li>
+        <li>Response passes through middleware (bottom-up)</li>
+        <li>HTTP response sent back to client</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-08</span>
+      <span class="q-text">What is WSGI and ASGI in Django?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><strong>WSGI</strong> (Web Server Gateway Interface) is a synchronous Python standard for web servers. Django has used it since its inception via <code>wsgi.py</code>.</p>
+      <p><strong>ASGI</strong> (Asynchronous Server Gateway Interface) supports both synchronous and asynchronous protocols (HTTP, WebSockets). Django supports ASGI via <code>asgi.py</code> and servers like Uvicorn or Daphne.</p>
+      <div class="tip-box">💡 Use ASGI when you need WebSockets, long-polling, or high-concurrency async views.</div>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-09</span>
+      <span class="q-text">What is the purpose of INSTALLED_APPS?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>INSTALLED_APPS</code> in <code>settings.py</code> registers applications with Django. Each entry is a Python dotted path to an app config class or module. Django uses this list to:</p>
+      <ul>
+        <li>Discover models and create migrations</li>
+        <li>Load template directories</li>
+        <li>Register management commands</li>
+        <li>Enable signals and admin panels</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-10</span>
+      <span class="q-text">What is AppConfig and when do you use it?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>AppConfig</code> is a class inside each app's <code>apps.py</code> that provides metadata (name, label, verbose name). Its <code>ready()</code> method is used to perform startup tasks like registering signals.</p>
+      <pre><code>class BlogConfig(AppConfig):
+    name = 'blog'
+    def ready(self):
+        import blog.signals  # connect signals on startup</code></pre>
+    </div>
+  </div>
+
+  <!-- ── MODELS & ORM ── -->
+  <div class="cat-divider"><span class="cat-label cat-django">◈ Models &amp; ORM</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-11</span>
+      <span class="q-text">What are Django models and how are they related to database tables?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>A Django model is a Python class that subclasses <code>django.db.models.Model</code>. Each class maps to a database table, and each class attribute represents a table column.</p>
+      <pre><code>class Article(models.Model):
+    title = models.CharField(max_length=200)
+    body = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)</code></pre>
+      <p>Django's ORM translates Python operations to SQL automatically.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-12</span>
+      <span class="q-text">What is the N+1 query problem and how do you fix it?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>The N+1 problem occurs when you query a list of N objects and then query each object's related data individually — resulting in N+1 database hits.</p>
+      <p><strong>Fix with select_related (ForeignKey/OneToOne):</strong></p>
+      <pre><code>books = Book.objects.select_related('author').all()</code></pre>
+      <p><strong>Fix with prefetch_related (ManyToMany/reverse FK):</strong></p>
+      <pre><code>books = Book.objects.prefetch_related('tags').all()</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-13</span>
+      <span class="q-text">Explain QuerySets and lazy evaluation in Django.</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>A <code>QuerySet</code> represents a collection of database queries. They are <strong>lazy</strong> — no SQL is executed until the QuerySet is evaluated (iterated, sliced, converted to a list, etc.).</p>
+      <p>This allows chaining: <code>Article.objects.filter(published=True).order_by('-date')[:10]</code> — only one SQL query is generated at evaluation time.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-14</span>
+      <span class="q-text">What is the difference between filter() and get() in Django ORM?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>filter()</code> returns a QuerySet (zero or more objects). Never raises an exception if nothing found.</li>
+        <li><code>get()</code> returns a single object. Raises <code>DoesNotExist</code> if not found and <code>MultipleObjectsReturned</code> if more than one match.</li>
+      </ul>
+      <pre><code>user = User.objects.get(pk=1)  # raises if not found
+users = User.objects.filter(active=True)  # safe, returns QuerySet</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-15</span>
+      <span class="q-text">What are Django migrations and how do makemigrations and migrate differ?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Migrations are version-controlled files that describe changes to your database schema.</p>
+      <ul>
+        <li><code>makemigrations</code> — Introspects model changes and generates migration files (does NOT touch the DB).</li>
+        <li><code>migrate</code> — Applies pending migration files to the actual database.</li>
+      </ul>
+      <div class="tip-box">💡 Always commit migration files to version control so teammates can sync their DB schema.</div>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-16</span>
+      <span class="q-text">How do you reverse a migration in Django?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Use <code>migrate app_name migration_number</code> to roll back to a specific migration state.</p>
+      <pre><code># Roll back myapp to the state before 0003
+python manage.py migrate myapp 0002
+
+# Roll back all migrations for myapp
+python manage.py migrate myapp zero</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-17</span>
+      <span class="q-text">What is the difference between null=True and blank=True in model fields?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>null=True</code> — Database-level: allows the column to store SQL <code>NULL</code>.</li>
+        <li><code>blank=True</code> — Validation-level: allows Django forms/serializers to accept an empty value.</li>
+      </ul>
+      <p>For string fields, prefer <code>blank=True</code> without <code>null=True</code> to avoid two "empty" states. For non-string fields (integers, dates), use <code>null=True</code> when the value is optional.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-18</span>
+      <span class="q-text">What are ForeignKey, OneToOneField, and ManyToManyField?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><strong>ForeignKey</strong> — Many-to-one relationship. Many articles can belong to one author.</li>
+        <li><strong>OneToOneField</strong> — One-to-one. Used to extend a model (e.g., Profile for User).</li>
+        <li><strong>ManyToManyField</strong> — Many-to-many. Articles can have many tags; tags can belong to many articles. Creates a junction table.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-19</span>
+      <span class="q-text">What are database indexes in Django and when should you use them?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Indexes speed up query lookups at the cost of slower writes and extra storage. In Django you can add them via:</p>
+      <pre><code>class Article(models.Model):
+    slug = models.SlugField(db_index=True)  # single-field index
+    
+    class Meta:
+        indexes = [
+            models.Index(fields=['title', 'created_at']),  # composite
+        ]</code></pre>
+      <p>Use indexes on fields frequently used in <code>filter()</code>, <code>order_by()</code>, or joins.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-20</span>
+      <span class="q-text">What are F() and Q() expressions in Django ORM?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><strong>F() expressions</strong> reference model field values at the database level, enabling atomic updates without loading data into Python:</p>
+      <pre><code>Product.objects.update(price=F('price') * 1.1)  # 10% price increase</code></pre>
+      <p><strong>Q() objects</strong> allow complex OR/AND/NOT filtering:</p>
+      <pre><code>Article.objects.filter(Q(published=True) | Q(author=request.user))</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-21</span>
+      <span class="q-text">What is annotate() vs aggregate() in Django?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>aggregate()</code> computes a single value over the entire QuerySet: <code>Book.objects.aggregate(avg=Avg('price'))</code></li>
+        <li><code>annotate()</code> adds a computed field per row: <code>Author.objects.annotate(book_count=Count('books'))</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-22</span>
+      <span class="q-text">What is a custom model manager and when would you use one?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>A custom manager overrides or extends the default <code>objects</code> manager to encapsulate common query logic:</p>
+      <pre><code>class PublishedManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(status='published')
+
+class Article(models.Model):
+    objects = models.Manager()  # default
+    published = PublishedManager()  # custom
+
+# Usage:
+Article.published.all()</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-23</span>
+      <span class="q-text">What are abstract base models and when do you use them?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Abstract models share common fields/methods across multiple models without creating a database table:</p>
+      <pre><code>class TimeStampedModel(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        abstract = True
+
+class Article(TimeStampedModel):  # inherits timestamps, no extra table
+    title = models.CharField(max_length=200)</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-24</span>
+      <span class="q-text">What is the difference between only() and defer() in QuerySets?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>only('field1','field2')</code> — Loads ONLY the specified fields. Other fields are deferred (fetched lazily if accessed).</li>
+        <li><code>defer('large_field')</code> — Loads everything EXCEPT the specified fields.</li>
+      </ul>
+      <p>Both help reduce data transfer when you don't need all columns.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-25</span>
+      <span class="q-text">How do Django signals work and what are common use cases?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Signals allow decoupled applications to get notified when certain actions occur. Common signals: <code>pre_save</code>, <code>post_save</code>, <code>pre_delete</code>, <code>post_delete</code>, <code>m2m_changed</code>.</p>
+      <pre><code>from django.db.models.signals import post_save
+from django.dispatch import receiver
+
+@receiver(post_save, sender=User)
+def create_profile(sender, instance, created, **kwargs):
+    if created:
+        Profile.objects.create(user=instance)</code></pre>
+      <div class="tip-box">💡 Avoid heavy logic in signals — they run synchronously and can cause unexpected side-effects. Use Celery tasks for heavy work.</div>
+    </div>
+  </div>
+
+  <!-- ── VIEWS ── -->
+  <div class="cat-divider"><span class="cat-label cat-django">◈ Views &amp; Templates</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-26</span>
+      <span class="q-text">What is the difference between FBVs and CBVs?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><strong>FBV (Function-Based Views)</strong> — Simple Python functions that take a request and return a response. Easier to read for simple logic.</li>
+        <li><strong>CBV (Class-Based Views)</strong> — Python classes that provide code reuse through inheritance and mixins. Django provides generic CBVs like <code>ListView</code>, <code>DetailView</code>, <code>CreateView</code>, etc.</li>
+      </ul>
+      <p>Use FBVs for simple views; use CBVs when you want to reuse or extend view behavior.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-27</span>
+      <span class="q-text">What are generic class-based views (GCBV)?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Django ships with built-in generic CBVs for common patterns:</p>
+      <ul>
+        <li><code>ListView</code> — Display a list of objects</li>
+        <li><code>DetailView</code> — Display a single object</li>
+        <li><code>CreateView</code> / <code>UpdateView</code> / <code>DeleteView</code> — CRUD operations</li>
+        <li><code>TemplateView</code> — Render a template</li>
+        <li><code>RedirectView</code> — Redirect to a URL</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-28</span>
+      <span class="q-text">What are Django mixins?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Mixins are reusable classes that add specific functionality to CBVs via multiple inheritance. Common Django mixins:</p>
+      <ul>
+        <li><code>LoginRequiredMixin</code> — Redirects unauthenticated users</li>
+        <li><code>PermissionRequiredMixin</code> — Checks for specific permissions</li>
+        <li><code>UserPassesTestMixin</code> — Custom test function</li>
+      </ul>
+      <pre><code>class ArticleUpdateView(LoginRequiredMixin, UpdateView):
+    model = Article
+    fields = ['title', 'body']</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-29</span>
+      <span class="q-text">What is the Django template language (DTL)?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>DTL is Django's built-in template engine. Key syntax:</p>
+      <ul>
+        <li>Variables: <code>{{ variable }}</code></li>
+        <li>Tags: <code>{% if %}</code>, <code>{% for %}</code>, <code>{% block %}</code>, <code>{% extends %}</code>, <code>{% include %}</code></li>
+        <li>Filters: <code>{{ date|date:"Y-m-d" }}</code>, <code>{{ text|truncatewords:10 }}</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-30</span>
+      <span class="q-text">What is template inheritance and how does it work?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Template inheritance lets you define a base layout and override specific blocks in child templates:</p>
+      <pre><code>&lt;!-- base.html --&gt;
+{% block content %}{% endblock %}
+
+&lt;!-- child.html --&gt;
+{% extends "base.html" %}
+{% block content %}
+  &lt;h1&gt;Child content here&lt;/h1&gt;
+{% endblock %}</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-31</span>
+      <span class="q-text">What is context_processors and how do you create a custom one?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Context processors are Python functions that add variables to the template context for every request. Built-in: <code>request</code>, <code>auth</code>, <code>messages</code>, <code>static</code>.</p>
+      <pre><code># myapp/context_processors.py
+def site_name(request):
+    return {'SITE_NAME': 'My Awesome Site'}
+
+# settings.py — add to TEMPLATES[0]['OPTIONS']['context_processors']</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-32</span>
+      <span class="q-text">What are custom template tags and filters?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>You can extend DTL with custom tags/filters inside a <code>templatetags/</code> folder:</p>
+      <pre><code># blog/templatetags/blog_tags.py
+from django import template
+register = template.Library()
+
+@register.filter
+def word_count(text):
+    return len(text.split())
+
+# In template:
+{% load blog_tags %}
+{{ article.body|word_count }}</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-33</span>
+      <span class="q-text">How does Django handle static files and media files?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><strong>Static files</strong> (CSS, JS, images) — use <code>STATIC_URL</code> and <code>STATICFILES_DIRS</code>; run <code>collectstatic</code> for production</li>
+        <li><strong>Media files</strong> (user uploads) — use <code>MEDIA_URL</code> and <code>MEDIA_ROOT</code>; serve with a storage backend like S3 in production</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-34</span>
+      <span class="q-text">What is the difference between render(), redirect(), and HttpResponse()?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>HttpResponse(content)</code> — Returns a raw HTTP response with the given content</li>
+        <li><code>render(request, template, context)</code> — Combines a template with context dict and returns an <code>HttpResponse</code></li>
+        <li><code>redirect(to)</code> — Returns an <code>HttpResponseRedirect</code> (302 by default); use <code>permanent=True</code> for 301</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-35</span>
+      <span class="q-text">What are async views in Django 5.x?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Django supports async views defined with <code>async def</code>. Paired with an ASGI server (Uvicorn), they handle concurrent I/O-bound operations without blocking:</p>
+      <pre><code>import asyncio
+from django.http import JsonResponse
+
+async def async_view(request):
+    await asyncio.sleep(1)  # non-blocking
+    return JsonResponse({'status': 'ok'})</code></pre>
+      <div class="tip-box">💡 ORM operations are still synchronous by default. Use <code>sync_to_async()</code> wrappers or Django's async ORM methods where available.</div>
+    </div>
+  </div>
+
+  <!-- ── MIDDLEWARE, AUTH, SECURITY ── -->
+  <div class="cat-divider"><span class="cat-label cat-django">◈ Middleware, Auth &amp; Security</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-36</span>
+      <span class="q-text">What is Django middleware and how do you write a custom one?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Middleware is a hook framework for processing requests and responses globally. It wraps the view function.</p>
+      <pre><code>class TimingMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        import time
+        start = time.time()
+        response = self.get_response(request)
+        duration = time.time() - start
+        response['X-Duration'] = str(duration)
+        return response</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-37</span>
+      <span class="q-text">What is CSRF protection and how does Django implement it?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Cross-Site Request Forgery protection prevents malicious sites from making authenticated requests on behalf of a user. Django includes the <code>CsrfViewMiddleware</code> by default.</p>
+      <p>For HTML forms use <code>{% csrf_token %}</code>. For AJAX, include the token in the <code>X-CSRFToken</code> header. Use <code>@csrf_exempt</code> decorator sparingly when needed.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-38</span>
+      <span class="q-text">How does Django's built-in authentication system work?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Django provides a complete auth system: User model, hashed passwords, login/logout views, session-based authentication, and permission/group framework.</p>
+      <pre><code>from django.contrib.auth import authenticate, login, logout
+
+user = authenticate(request, username='ali', password='secret')
+if user:
+    login(request, user)  # sets session cookie</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-39</span>
+      <span class="q-text">How do you extend the default User model in Django?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Three common approaches:</p>
+      <ol>
+        <li><strong>OneToOneField Profile</strong> — Add a separate Profile model linked to User</li>
+        <li><strong>AbstractUser</strong> — Extend the built-in User (best for adding fields before starting the project)</li>
+        <li><strong>AbstractBaseUser</strong> — Full custom user model (for completely custom auth, e.g., email-as-username)</li>
+      </ol>
+      <div class="tip-box">💡 Always set <code>AUTH_USER_MODEL = 'myapp.CustomUser'</code> in settings BEFORE your first migration.</div>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-40</span>
+      <span class="q-text">What security protections does Django provide out-of-the-box?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><strong>CSRF protection</strong> — via CsrfViewMiddleware</li>
+        <li><strong>XSS prevention</strong> — auto-escaping in templates</li>
+        <li><strong>SQL injection</strong> — ORM uses parameterized queries</li>
+        <li><strong>Clickjacking</strong> — XFrameOptionsMiddleware</li>
+        <li><strong>Secure cookies</strong> — <code>SESSION_COOKIE_SECURE</code>, <code>CSRF_COOKIE_SECURE</code></li>
+        <li><strong>HTTPS</strong> — <code>SECURE_SSL_REDIRECT</code>, HSTS support</li>
+        <li><strong>Password hashing</strong> — PBKDF2 by default</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-41</span>
+      <span class="q-text">What is Django's permission system?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Django auto-creates four permissions per model: <code>add</code>, <code>change</code>, <code>delete</code>, <code>view</code>. Users can be assigned permissions directly or via groups.</p>
+      <pre><code>user.has_perm('blog.add_article')  # check permission
+@permission_required('blog.add_article')  # decorator</code></pre>
+      <p>Custom permissions can be defined in the model's <code>Meta</code>:</p>
+      <pre><code>class Meta:
+    permissions = [('can_publish', 'Can publish article')]</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-42</span>
+      <span class="q-text">What is Django's session framework?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Sessions store user-specific data server-side between requests. Configurable backends: database (default), cache, file, cookie-based.</p>
+      <pre><code>request.session['cart_items'] = [1, 2, 3]
+items = request.session.get('cart_items', [])</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-43</span>
+      <span class="q-text">What is Django's messages framework?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>The messages framework allows flash messages to be stored in one request and displayed in the next (after a redirect). Levels: <code>DEBUG</code>, <code>INFO</code>, <code>SUCCESS</code>, <code>WARNING</code>, <code>ERROR</code>.</p>
+      <pre><code>from django.contrib import messages
+messages.success(request, 'Profile updated successfully.')</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-44</span>
+      <span class="q-text">What is the @login_required decorator and how does it work?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>@login_required</code> checks if the user is authenticated. If not, it redirects to <code>settings.LOGIN_URL</code> (default: <code>/accounts/login/</code>) with <code>?next=</code> parameter pointing back to the original URL.</p>
+      <pre><code>@login_required(login_url='/custom-login/')
+def dashboard(request):
+    return render(request, 'dashboard.html')</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-45</span>
+      <span class="q-text">How does Django prevent SQL injection?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>The Django ORM automatically uses parameterized queries — user input is never directly interpolated into SQL strings. The database driver handles proper escaping.</p>
+      <p>If you must write raw SQL, use the safe form:</p>
+      <pre><code># SAFE — parameters are escaped
+Article.objects.raw('SELECT * FROM blog_article WHERE id = %s', [user_input])
+
+# NEVER do:
+Article.objects.raw(f'SELECT * WHERE id = {user_input}')  # DANGEROUS</code></pre>
+    </div>
+  </div>
+
+  <!-- ── CACHING, CELERY, CHANNELS ── -->
+  <div class="cat-divider"><span class="cat-label cat-django">◈ Caching, Celery &amp; Channels</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-46</span>
+      <span class="q-text">What caching strategies does Django support?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Django's cache framework supports multiple backends: Memcached, Redis, database, file, in-memory (local-memory).</p>
+      <ul>
+        <li><strong>Per-site caching</strong> — Middleware caches all pages</li>
+        <li><strong>Per-view caching</strong> — <code>@cache_page(60*15)</code> decorator</li>
+        <li><strong>Template fragment</strong> — <code>{% cache 900 sidebar %}</code></li>
+        <li><strong>Low-level API</strong> — <code>cache.get(key)</code>, <code>cache.set(key, value, timeout)</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-47</span>
+      <span class="q-text">What is Celery and how does it integrate with Django?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Celery is an asynchronous task queue that executes jobs outside the request-response cycle using a message broker (Redis or RabbitMQ).</p>
+      <pre><code># celery.py
+from celery import Celery
+app = Celery('myproject', broker='redis://localhost:6379/0')
+app.config_from_object('django.conf:settings', namespace='CELERY')
+
+# tasks.py
+@shared_task
+def send_email(user_id):
+    user = User.objects.get(pk=user_id)
+    # send email...</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-48</span>
+      <span class="q-text">What are Celery Beat and periodic tasks?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Celery Beat is a scheduler that triggers periodic tasks at specified intervals or at cron-style schedules.</p>
+      <pre><code>CELERY_BEAT_SCHEDULE = {
+    'cleanup-every-night': {
+        'task': 'myapp.tasks.cleanup',
+        'schedule': crontab(hour=2, minute=0),
+    },
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-49</span>
+      <span class="q-text">What is Django Channels and when would you use it?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Django Channels extends Django to handle WebSockets, chat protocols, IoT, and other long-lived connections beyond HTTP. It replaces WSGI with ASGI and uses "consumers" instead of views.</p>
+      <p>Use cases: real-time chat, live notifications, live dashboards, multiplayer games, collaborative editing.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-50</span>
+      <span class="q-text">How do you use Redis for caching in Django?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code># settings.py
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": "redis://127.0.0.1:6379/1",
+    }
+}
+
+# Usage
+from django.core.cache import cache
+cache.set('my_key', 'value', timeout=300)
+value = cache.get('my_key')</code></pre>
+    </div>
+  </div>
+
+  <!-- ── FORMS ── -->
+  <div class="cat-divider"><span class="cat-label cat-django">◈ Forms</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-51</span>
+      <span class="q-text">What is the difference between Django Form and ModelForm?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>Form</code> — Generic form class, fields are defined manually.</li>
+        <li><code>ModelForm</code> — Auto-generates fields from a model. Handles <code>.save()</code> directly.</li>
+      </ul>
+      <pre><code>class ArticleForm(forms.ModelForm):
+    class Meta:
+        model = Article
+        fields = ['title', 'body']</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-52</span>
+      <span class="q-text">How does form validation work in Django?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Form validation runs in order: field-level validators → <code>clean_&lt;fieldname&gt;()</code> → <code>clean()</code>. Call <code>form.is_valid()</code> to trigger all validation. Access <code>form.errors</code> for error details.</p>
+      <pre><code>def clean_email(self):
+    email = self.cleaned_data['email']
+    if User.objects.filter(email=email).exists():
+        raise forms.ValidationError("Email already registered.")
+    return email</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-53</span>
+      <span class="q-text">What is the difference between initial and cleaned_data in forms?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>initial</code> — Default pre-filled values shown to the user before form submission.</li>
+        <li><code>cleaned_data</code> — The validated, type-coerced data accessible only after <code>is_valid()</code> returns True.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-54</span>
+      <span class="q-text">What are Django form widgets?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Widgets control the HTML rendering of form fields. Each field has a default widget (e.g., <code>CharField</code> uses <code>TextInput</code>), which you can override:</p>
+      <pre><code>class ArticleForm(forms.Form):
+    body = forms.CharField(widget=forms.Textarea(attrs={'rows':10}))</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-55</span>
+      <span class="q-text">What are formsets in Django?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Formsets allow rendering and validating multiple forms of the same type on a single page. <code>modelformset_factory</code> and <code>inlineformset_factory</code> are commonly used variants for model-based formsets.</p>
+    </div>
+  </div>
+
+  <!-- ── ADMIN ── -->
+  <div class="cat-divider"><span class="cat-label cat-django">◈ Admin</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-56</span>
+      <span class="q-text">How do you customize the Django admin interface?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>@admin.register(Article)
+class ArticleAdmin(admin.ModelAdmin):
+    list_display = ['title', 'author', 'published_at']
+    list_filter = ['status', 'author']
+    search_fields = ['title', 'body']
+    prepopulated_fields = {'slug': ('title',)}
+    readonly_fields = ['created_at']
+    ordering = ['-published_at']</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-57</span>
+      <span class="q-text">What are inline admin models?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Inline admins allow editing related objects on the same page as their parent:</p>
+      <pre><code>class CommentInline(admin.TabularInline):
+    model = Comment
+    extra = 1
+
+class ArticleAdmin(admin.ModelAdmin):
+    inlines = [CommentInline]</code></pre>
+      <p>Use <code>TabularInline</code> for horizontal layout, <code>StackedInline</code> for vertical.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-58</span>
+      <span class="q-text">How do you add custom admin actions?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>def mark_published(modeladmin, request, queryset):
+    queryset.update(status='published')
+mark_published.short_description = "Mark selected articles as published"
+
+class ArticleAdmin(admin.ModelAdmin):
+    actions = [mark_published]</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-59</span>
+      <span class="q-text">What is list_select_related and why use it in admin?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Setting <code>list_select_related = True</code> on a <code>ModelAdmin</code> calls <code>select_related()</code> on the queryset for the list view, reducing N+1 queries when displaying related fields in <code>list_display</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-60</span>
+      <span class="q-text">How do you restrict admin access to specific models or fields?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Override methods like <code>has_add_permission</code>, <code>has_change_permission</code>, <code>has_delete_permission</code>, or <code>get_readonly_fields</code> in your <code>ModelAdmin</code> class to apply row/field-level restrictions based on user role.</p>
+    </div>
+  </div>
+
+  <!-- ── TESTING ── -->
+  <div class="cat-divider"><span class="cat-label cat-django">◈ Testing</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-61</span>
+      <span class="q-text">What testing tools does Django provide?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Django extends Python's <code>unittest</code> with:</p>
+      <ul>
+        <li><code>TestCase</code> — Wraps each test in a transaction (auto rollback)</li>
+        <li><code>SimpleTestCase</code> — No DB; for views without DB queries</li>
+        <li><code>TransactionTestCase</code> — Tests that need real transaction behavior</li>
+        <li><code>Client</code> / <code>RequestFactory</code> — Simulate HTTP requests</li>
+        <li><code>LiveServerTestCase</code> — Real HTTP server for Selenium tests</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-62</span>
+      <span class="q-text">What is the difference between Client and RequestFactory?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>Client</code> — Full Django test client that runs through URL routing, middleware, and views. Good for integration tests.</li>
+        <li><code>RequestFactory</code> — Creates a request object directly passed to a view function, bypassing middleware and URL routing. Faster for unit tests.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-63</span>
+      <span class="q-text">How do you use fixtures in Django tests?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Fixtures are JSON/YAML files with pre-loaded data for tests:</p>
+      <pre><code>class ArticleTest(TestCase):
+    fixtures = ['articles.json']
+
+    def test_article_list(self):
+        self.assertEqual(Article.objects.count(), 3)</code></pre>
+      <p>Create fixtures with <code>python manage.py dumpdata app_name &gt; fixture.json</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-64</span>
+      <span class="q-text">What is factory_boy and why is it preferred over fixtures?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>factory_boy</code> generates model instances with sensible defaults in Python code. Preferred over fixtures because:</p>
+      <ul>
+        <li>No need to sync JSON with evolving models</li>
+        <li>Easy to override specific fields per test</li>
+        <li>Works with <code>faker</code> for realistic data</li>
+      </ul>
+      <pre><code>class UserFactory(factory.django.DjangoModelFactory):
+    class Meta:
+        model = User
+    username = factory.Faker('user_name')</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-65</span>
+      <span class="q-text">How do you test Django views that require authentication?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>class DashboardTest(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user('ali', password='pass')
+        self.client.login(username='ali', password='pass')
+
+    def test_dashboard_accessible(self):
+        response = self.client.get('/dashboard/')
+        self.assertEqual(response.status_code, 200)</code></pre>
+    </div>
+  </div>
+
+  <!-- ── ADVANCED ── -->
+  <div class="cat-divider"><span class="cat-label cat-django">◈ Advanced &amp; Production</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-66</span>
+      <span class="q-text">What is a ContentTypes framework?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>The <code>contenttypes</code> app provides a <code>ContentType</code> model that stores meta-information about all installed models. It enables <strong>Generic Foreign Keys</strong> — relationships to any model in your project.</p>
+      <p>Use cases: tagging systems, comments applicable to multiple models, activity streams, polymorphic relationships.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-67</span>
+      <span class="q-text">What is database connection pooling and how to implement it in Django?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Connection pooling reuses database connections instead of creating new ones per request, reducing overhead. Django 4.2+ introduced <code>CONN_HEALTH_CHECKS</code> and persistent connections via <code>CONN_MAX_AGE</code>.</p>
+      <pre><code>DATABASES = {
+    'default': {
+        ...
+        'CONN_MAX_AGE': 60,  # reuse connections for 60 seconds
+        'CONN_HEALTH_CHECKS': True,
+    }
+}</code></pre>
+      <p>For more advanced pooling, use <code>django-db-geventpool</code> or <code>pgbouncer</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-68</span>
+      <span class="q-text">How do you implement multi-database support in Django?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Define multiple databases in <code>settings.py</code> and create a database router to direct reads/writes:</p>
+      <pre><code>class PrimaryReplicaRouter:
+    def db_for_read(self, model, **hints):
+        return 'replica'
+    def db_for_write(self, model, **hints):
+        return 'default'
+
+DATABASE_ROUTERS = ['myapp.routers.PrimaryReplicaRouter']</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-69</span>
+      <span class="q-text">What is select_for_update() and when do you use it?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>select_for_update()</code> locks selected rows until the transaction completes, preventing race conditions when multiple requests might update the same record simultaneously.</p>
+      <pre><code>from django.db import transaction
+
+with transaction.atomic():
+    account = Account.objects.select_for_update().get(pk=1)
+    account.balance -= amount
+    account.save()</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-70</span>
+      <span class="q-text">What is the difference between transaction.atomic() and savepoints?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>transaction.atomic()</code> wraps code in a database transaction. If an exception occurs, all DB changes in the block are rolled back.</p>
+      <p>Savepoints are created when you nest <code>atomic()</code> blocks — the inner block creates a savepoint. If the inner block fails, only changes since the savepoint are rolled back, not the entire outer transaction.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-71</span>
+      <span class="q-text">What is Django's check framework?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>The check framework (<code>python manage.py check</code>) validates your project for common problems before deployment: field configurations, database issues, template tag issues, security settings. Custom checks can be registered.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-72</span>
+      <span class="q-text">How do you implement full-text search in Django?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>For PostgreSQL, Django provides built-in full-text search:</p>
+      <pre><code>from django.contrib.postgres.search import SearchVector, SearchQuery
+
+Article.objects.annotate(
+    search=SearchVector('title', 'body')
+).filter(search=SearchQuery('django rest framework'))</code></pre>
+      <p>For more advanced search, integrate Elasticsearch or Meilisearch via <code>django-elasticsearch-dsl</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-73</span>
+      <span class="q-text">What is django-environ and why use it?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>django-environ</code> reads environment variables from a <code>.env</code> file and casts them to Python types, keeping secrets out of version control.</p>
+      <pre><code>import environ
+env = environ.Env()
+environ.Env.read_env()
+
+SECRET_KEY = env('SECRET_KEY')
+DATABASE_URL = env('DATABASE_URL')</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-74</span>
+      <span class="q-text">What is Django Storages and how do you configure S3 for media files?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code># pip install django-storages boto3
+INSTALLED_APPS += ['storages']
+
+DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+AWS_ACCESS_KEY_ID = env('AWS_ACCESS_KEY_ID')
+AWS_SECRET_ACCESS_KEY = env('AWS_SECRET_ACCESS_KEY')
+AWS_STORAGE_BUCKET_NAME = 'my-bucket'
+AWS_S3_REGION_NAME = 'ap-south-1'</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-75</span>
+      <span class="q-text">How do you implement email sending in Django?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code># settings.py
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = env('EMAIL_USER')
+EMAIL_HOST_PASSWORD = env('EMAIL_PASS')
+
+# Usage
+from django.core.mail import send_mail
+send_mail('Subject', 'Body', 'from@example.com', ['to@example.com'])</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-76</span>
+      <span class="q-text">What is Django's internationalization (i18n) support?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Django supports multi-language apps via gettext. Mark strings for translation with <code>_('text')</code> or <code>gettext_lazy()</code>. Generate <code>.po</code> files with <code>makemessages</code> and compile with <code>compilemessages</code>. Use <code>LocaleMiddleware</code> and <code>USE_I18N = True</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-77</span>
+      <span class="q-text">What is the difference between __str__ and get_absolute_url in models?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>__str__()</code> — Returns a human-readable string representation of the object. Used in admin lists, shell, and <code>str()</code> calls.</li>
+        <li><code>get_absolute_url()</code> — Returns the canonical URL for the object. Used by templates, admin "View on site" link, and sitemaps.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-78</span>
+      <span class="q-text">What is django.db.models.Value and when is it useful?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>Value()</code> represents a constant in a database expression, useful when annotating QuerySets with static values or combining with other expressions:</p>
+      <pre><code>from django.db.models import Value, CharField
+from django.db.models.functions import Concat
+
+User.objects.annotate(
+    full_name=Concat('first_name', Value(' '), 'last_name',
+                     output_field=CharField())
+)</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-79</span>
+      <span class="q-text">How do you optimize Django for production deployment?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li>Set <code>DEBUG = False</code> and configure <code>ALLOWED_HOSTS</code></li>
+        <li>Use Gunicorn or uWSGI with Nginx as reverse proxy</li>
+        <li>Enable Redis caching and use <code>CONN_MAX_AGE</code></li>
+        <li>Serve static files via Nginx or CDN (<code>collectstatic</code>)</li>
+        <li>Use environment variables for secrets</li>
+        <li>Enable gzip compression and HTTP/2</li>
+        <li>Monitor with Sentry, configure structured logging</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-80</span>
+      <span class="q-text">What is the Django Debug Toolbar and how do you use it?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>The Django Debug Toolbar is a development tool that displays panel information about each request: SQL queries (with timing), cache hits, template rendering, request/response headers, signals, and more.</p>
+      <p>Install with <code>pip install django-debug-toolbar</code> and add to <code>INSTALLED_APPS</code> and middleware. Enable only in <code>DEBUG=True</code> mode.</p>
+    </div>
+  </div>
+
+  <!-- ── REMAINING DJANGO ── -->
+  <div class="cat-divider"><span class="cat-label cat-django">◈ GraphQL, Deployment &amp; Misc</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-81</span>
+      <span class="q-text">How does Django integrate with GraphQL?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Using <code>graphene-django</code>, you define a schema with types and resolvers that map to Django models and expose a single <code>/graphql</code> endpoint. It supports queries, mutations, and subscriptions.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-82</span>
+      <span class="q-text">What is the Django sitemap framework?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>The <code>django.contrib.sitemaps</code> framework auto-generates XML sitemaps for SEO. Create a <code>Sitemap</code> class defining <code>items()</code> and <code>location()</code>, then register it in <code>urls.py</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-83</span>
+      <span class="q-text">What is model inheritance in Django and what are the three types?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ol>
+        <li><strong>Abstract base classes</strong> — No DB table; shares fields/methods</li>
+        <li><strong>Multi-table inheritance</strong> — Each model gets its own DB table; parent-child joined via implicit OneToOne</li>
+        <li><strong>Proxy models</strong> — Same DB table as parent but different Python behavior (custom managers, ordering, etc.)</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-84</span>
+      <span class="q-text">What is a proxy model and when would you use it?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>A proxy model shares the same DB table as its parent but allows you to change its Python-level behavior: custom managers, different default ordering, custom methods, separate admin representation.</p>
+      <pre><code>class PublishedArticle(Article):
+    objects = PublishedManager()
+    class Meta:
+        proxy = True</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-85</span>
+      <span class="q-text">What is the Django REST Framework relationship to Django?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>DRF is a third-party toolkit built on top of Django that makes building Web APIs simple and flexible. It provides serializers (similar to forms), viewsets, routers, authentication classes, permission classes, and browsable API UI. It's the de facto standard for building REST APIs in Django.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-86</span>
+      <span class="q-text">What is Gunicorn and how do you deploy Django with it?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Gunicorn (Green Unicorn) is a WSGI HTTP server. Deploy with: <code>gunicorn myproject.wsgi:application --workers 4 --bind 0.0.0.0:8000</code>. Pair with Nginx as a reverse proxy for SSL termination, static files, and load balancing.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-87</span>
+      <span class="q-text">What is Django's logging configuration?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Django uses Python's standard <code>logging</code> module. Configure in <code>settings.py</code> using the <code>LOGGING</code> dict with loggers, handlers, and formatters. Example: log all SQL queries during development, log only errors to file in production.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-88</span>
+      <span class="q-text">What is the difference between update() and save() on a model?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>model.save()</code> — Loads the full object, runs <code>pre_save</code>/<code>post_save</code> signals, and issues an UPDATE for all fields.</li>
+        <li><code>queryset.update()</code> — Issues a single SQL UPDATE directly without loading objects or firing signals. Much faster for bulk updates.</li>
+      </ul>
+      <pre><code>Article.objects.filter(status='draft').update(status='published')</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-89</span>
+      <span class="q-text">What is bulk_create and when should you use it?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>bulk_create()</code> inserts multiple model instances in a single SQL INSERT statement, dramatically faster than individual <code>save()</code> calls:</p>
+      <pre><code>Article.objects.bulk_create([
+    Article(title='First'),
+    Article(title='Second'),
+    Article(title='Third'),
+], batch_size=100)</code></pre>
+      <div class="tip-box">💡 <code>bulk_create</code> does NOT fire <code>pre_save</code>/<code>post_save</code> signals.</div>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-90</span>
+      <span class="q-text">What are Django's built-in validators?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Common validators in <code>django.core.validators</code>:</p>
+      <ul>
+        <li><code>EmailValidator</code>, <code>URLValidator</code>, <code>RegexValidator</code></li>
+        <li><code>MinValueValidator</code>, <code>MaxValueValidator</code></li>
+        <li><code>MinLengthValidator</code>, <code>MaxLengthValidator</code></li>
+        <li><code>FileExtensionValidator</code></li>
+      </ul>
+      <pre><code>age = models.IntegerField(validators=[MinValueValidator(0), MaxValueValidator(150)])</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-91</span>
+      <span class="q-text">What is the difference between exists() and count() in QuerySets?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>exists()</code> — Returns True/False using a fast SQL <code>LIMIT 1</code>. Use when you only need to know if records exist.</li>
+        <li><code>count()</code> — Returns the number of matching records using SQL <code>COUNT(*)</code>. Use when you need the actual number.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-92</span>
+      <span class="q-text">How do you implement soft delete in Django?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Soft delete marks records as deleted instead of removing them from the database:</p>
+      <pre><code>class SoftDeleteModel(models.Model):
+    deleted_at = models.DateTimeField(null=True, blank=True)
+
+    def delete(self):
+        self.deleted_at = timezone.now()
+        self.save()
+
+    class Meta:
+        abstract = True</code></pre>
+      <p>Override the manager to exclude deleted objects from the default QuerySet.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-93</span>
+      <span class="q-text">What is Django's get_or_create and update_or_create?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>get_or_create(field=value)</code> — Returns <code>(object, created)</code>; creates the record if it doesn't exist. Atomic operation.</li>
+        <li><code>update_or_create(defaults=dict)</code> — Updates an existing record or creates it. Returns <code>(object, created)</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-94</span>
+      <span class="q-text">How do you implement rate limiting in Django?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Options for rate limiting:</p>
+      <ul>
+        <li><code>django-ratelimit</code> — Decorator-based rate limiting using cache backend</li>
+        <li>DRF throttling classes for API endpoints</li>
+        <li>Nginx or Cloudflare at the infrastructure level</li>
+      </ul>
+      <pre><code>from ratelimit.decorators import ratelimit
+@ratelimit(key='ip', rate='5/m', method='POST', block=True)
+def register(request): ...</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-95</span>
+      <span class="q-text">What is the purpose of on_delete in ForeignKey?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>It defines behavior when the referenced object is deleted:</p>
+      <ul>
+        <li><code>CASCADE</code> — Delete child records too</li>
+        <li><code>PROTECT</code> — Prevent deletion if children exist</li>
+        <li><code>SET_NULL</code> — Set FK to null (requires <code>null=True</code>)</li>
+        <li><code>SET_DEFAULT</code> — Set FK to field's default value</li>
+        <li><code>DO_NOTHING</code> — Do nothing (risk of DB integrity errors)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-96</span>
+      <span class="q-text">What is Django's Sites framework?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>The <code>django.contrib.sites</code> app lets a single Django project manage multiple websites. Each site has a domain/name. Useful for multi-tenant apps, generating absolute URLs without request context, and controlling which content belongs to which domain.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-97</span>
+      <span class="q-text">How do you implement pagination in Django views?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>from django.core.paginator import Paginator
+
+def article_list(request):
+    articles = Article.objects.all()
+    paginator = Paginator(articles, 10)  # 10 per page
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    return render(request, 'list.html', {'page_obj': page_obj})</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-98</span>
+      <span class="q-text">What is the difference between CharField and TextField?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>CharField</code> — Fixed-length string, requires <code>max_length</code>. Stored as <code>VARCHAR</code>. Best for short text (names, slugs, titles).</li>
+        <li><code>TextField</code> — Variable unlimited length, stored as <code>TEXT</code>. No <code>max_length</code> required. Best for long content (body, description).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-99</span>
+      <span class="q-text">How do you handle file uploads in Django?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>class Document(models.Model):
+    file = models.FileField(upload_to='documents/%Y/%m/%d/')
+
+# Form must have enctype="multipart/form-data"
+# In view:
+def upload(request):
+    if request.method == 'POST':
+        form = DocumentForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="django">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">D-100</span>
+      <span class="q-text">What is Django's management command framework and how do you create one?</span>
+      <span class="q-toggle django-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Management commands are custom CLI scripts accessed via <code>python manage.py &lt;command&gt;</code>. Create in <code>management/commands/&lt;name&gt;.py</code>:</p>
+      <pre><code>from django.core.management.base import BaseCommand
+
+class Command(BaseCommand):
+    help = 'Seed initial data'
+
+    def handle(self, *args, **options):
+        # your logic here
+        self.stdout.write(self.style.SUCCESS('Done!'))</code></pre>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     DRF SECTION
+════════════════════════════════════════ -->
+<div class="section" id="section-drf">
+  <div class="section-header">
+    <span class="section-tag drf-tag">Django REST Framework</span>
+    <h2 class="section-title">100 DRF Interview Questions</h2>
+    <p class="section-desc">Covers serializers, views, viewsets, routers, authentication, permissions, throttling, filtering, pagination, versioning, testing, and more.</p>
+  </div>
+  <div class="controls">
+    <button class="ctrl-btn" onclick="toggleAll('drf',true)">Expand All</button>
+    <button class="ctrl-btn" onclick="toggleAll('drf',false)">Collapse All</button>
+  </div>
+
+  <!-- ── DRF BASICS ── -->
+  <div class="cat-divider"><span class="cat-label cat-drf">◈ Basics &amp; Core Concepts</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-01</span>
+      <span class="q-text">What is Django REST Framework (DRF)?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>DRF is a powerful and flexible toolkit for building Web APIs on top of Django. It provides serializers, generic views, viewsets, routers, authentication, permissions, throttling, filtering, and a browsable API interface. It is the industry-standard solution for building REST APIs with Django.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-02</span>
+      <span class="q-text">What is a REST API? What are its core constraints?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>REST (Representational State Transfer) is an architectural style with six constraints:</p>
+      <ol>
+        <li><strong>Stateless</strong> — Each request contains all needed information; server holds no client state</li>
+        <li><strong>Client-Server</strong> — Separation of concerns between UI and data storage</li>
+        <li><strong>Cacheable</strong> — Responses must be labelled as cacheable or non-cacheable</li>
+        <li><strong>Uniform Interface</strong> — Consistent resource identification via URIs</li>
+        <li><strong>Layered System</strong> — Client can't tell if it's connected to end server or intermediary</li>
+        <li><strong>Code on Demand</strong> (optional) — Servers can extend client functionality</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-03</span>
+      <span class="q-text">What is a serializer in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>A serializer converts complex data types (Django models, QuerySets) to Python primitives that can be rendered into JSON/XML (serialization), and parses request data back into complex types (deserialization) with validation.</p>
+      <pre><code>class ArticleSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Article
+        fields = ['id', 'title', 'body', 'created_at']</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-04</span>
+      <span class="q-text">What is the difference between Serializer and ModelSerializer?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>Serializer</code> — Base class, fields defined manually. Flexible, no model required.</li>
+        <li><code>ModelSerializer</code> — Auto-generates fields from a model. Includes default <code>create()</code> and <code>update()</code> implementations. Reduces boilerplate significantly.</li>
+      </ul>
+      <p>Use <code>ModelSerializer</code> when working directly with Django models; use base <code>Serializer</code> for custom data shapes or non-model APIs.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-05</span>
+      <span class="q-text">How does DRF serializer validation work?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Validation runs when calling <code>serializer.is_valid()</code>. Order: field-level validation → <code>validate_&lt;fieldname&gt;()</code> → <code>validate()</code>.</p>
+      <pre><code>def validate_email(self, value):
+    if User.objects.filter(email=value).exists():
+        raise serializers.ValidationError("Email already taken.")
+    return value
+
+def validate(self, data):
+    if data['password'] != data['confirm_password']:
+        raise serializers.ValidationError("Passwords don't match.")
+    return data</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-06</span>
+      <span class="q-text">What is the difference between read-only and write-only fields in serializers?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>read_only=True</code> — Included in output (GET) but excluded from input (POST/PUT). Use for computed or auto-set fields like <code>id</code>, <code>created_at</code>.</li>
+        <li><code>write_only=True</code> — Included in input validation but excluded from output. Use for sensitive data like passwords.</li>
+      </ul>
+      <pre><code>password = serializers.CharField(write_only=True, min_length=8)</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-07</span>
+      <span class="q-text">What is SerializerMethodField?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>SerializerMethodField</code> is a read-only field that computes its value by calling a method on the serializer:</p>
+      <pre><code>class ArticleSerializer(serializers.ModelSerializer):
+    word_count = serializers.SerializerMethodField()
+
+    def get_word_count(self, obj):
+        return len(obj.body.split())
+
+    class Meta:
+        model = Article
+        fields = ['title', 'body', 'word_count']</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-08</span>
+      <span class="q-text">How do you handle nested serializers?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>class AuthorSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Author
+        fields = ['id', 'name']
+
+class ArticleSerializer(serializers.ModelSerializer):
+    author = AuthorSerializer(read_only=True)
+    author_id = serializers.PrimaryKeyRelatedField(
+        queryset=Author.objects.all(), source='author', write_only=True
+    )
+    class Meta:
+        model = Article
+        fields = ['id', 'title', 'author', 'author_id']</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-09</span>
+      <span class="q-text">How do you create a custom serializer with create() and update()?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>class ArticleSerializer(serializers.Serializer):
+    title = serializers.CharField()
+    body = serializers.CharField()
+
+    def create(self, validated_data):
+        return Article.objects.create(**validated_data)
+
+    def update(self, instance, validated_data):
+        instance.title = validated_data.get('title', instance.title)
+        instance.body = validated_data.get('body', instance.body)
+        instance.save()
+        return instance</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-10</span>
+      <span class="q-text">What is the source parameter in DRF fields?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>The <code>source</code> parameter maps the serializer field to a different attribute on the model or traverses relationships:</p>
+      <pre><code>class ArticleSerializer(serializers.ModelSerializer):
+    author_name = serializers.CharField(source='author.name')  # traverse FK
+    post_title = serializers.CharField(source='title')  # rename field</code></pre>
+    </div>
+  </div>
+
+  <!-- ── DRF VIEWS ── -->
+  <div class="cat-divider"><span class="cat-label cat-drf">◈ Views &amp; ViewSets</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-11</span>
+      <span class="q-text">What are the three levels of DRF views?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ol>
+        <li><strong>@api_view (FBV)</strong> — Decorator for function-based API views</li>
+        <li><strong>APIView (CBV)</strong> — Base class with DRF request/response, authentication, permissions</li>
+        <li><strong>Generic Views</strong> — Pre-built: <code>ListAPIView</code>, <code>CreateAPIView</code>, <code>RetrieveUpdateDestroyAPIView</code>, etc.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-12</span>
+      <span class="q-text">What is a ViewSet in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>A ViewSet combines related views (list, create, retrieve, update, destroy) into a single class. Instead of HTTP methods, it defines actions (<code>list</code>, <code>create</code>, <code>retrieve</code>, <code>update</code>, <code>partial_update</code>, <code>destroy</code>).</p>
+      <pre><code>class ArticleViewSet(viewsets.ModelViewSet):
+    queryset = Article.objects.all()
+    serializer_class = ArticleSerializer
+    permission_classes = [IsAuthenticated]</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-13</span>
+      <span class="q-text">What is the difference between ModelViewSet and ReadOnlyModelViewSet?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>ModelViewSet</code> — All CRUD actions: list, create, retrieve, update, partial_update, destroy</li>
+        <li><code>ReadOnlyModelViewSet</code> — Only read actions: list, retrieve</li>
+      </ul>
+      <p>Use <code>ReadOnlyModelViewSet</code> for public APIs where data should never be modified.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-14</span>
+      <span class="q-text">What is a Router in DRF and why use it?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Routers auto-generate URL patterns for ViewSets:</p>
+      <pre><code>from rest_framework.routers import DefaultRouter
+
+router = DefaultRouter()
+router.register(r'articles', ArticleViewSet, basename='article')
+
+# Generates: /articles/, /articles/{pk}/</code></pre>
+      <p><code>DefaultRouter</code> also creates an API root URL listing all registered endpoints.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-15</span>
+      <span class="q-text">What is the @action decorator in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>The <code>@action</code> decorator adds custom endpoints to a ViewSet:</p>
+      <pre><code>class ArticleViewSet(viewsets.ModelViewSet):
+    @action(detail=True, methods=['post'], url_path='publish')
+    def publish(self, request, pk=None):
+        article = self.get_object()
+        article.status = 'published'
+        article.save()
+        return Response({'status': 'published'})</code></pre>
+      <p>This generates: <code>POST /articles/{pk}/publish/</code></p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-16</span>
+      <span class="q-text">How does the DRF Request object differ from Django's HttpRequest?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>DRF's <code>Request</code> wraps Django's <code>HttpRequest</code> and adds:</p>
+      <ul>
+        <li><code>request.data</code> — Parses JSON, form data, and multipart (replaces <code>request.POST</code>)</li>
+        <li><code>request.query_params</code> — Alias for <code>request.GET</code></li>
+        <li><code>request.user</code> — Resolved via DRF authentication classes</li>
+        <li><code>request.auth</code> — The auth token/object returned by the authenticator</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-17</span>
+      <span class="q-text">What is the DRF Response object?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>DRF's <code>Response</code> is a <code>TemplateResponse</code> that accepts unrendered content and negotiates the appropriate content type (JSON, XML, etc.) based on the request's <code>Accept</code> header.</p>
+      <pre><code>return Response(data, status=status.HTTP_200_OK)
+return Response({'error': 'Not found'}, status=status.HTTP_404_NOT_FOUND)</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-18</span>
+      <span class="q-text">What is get_queryset() and when do you override it?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Override <code>get_queryset()</code> to dynamically filter the queryset based on the current user, URL params, or query params:</p>
+      <pre><code>def get_queryset(self):
+    user = self.request.user
+    return Article.objects.filter(author=user)</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-19</span>
+      <span class="q-text">What is get_serializer_class() and when do you override it?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Override to use different serializers per action (e.g., compact for list, full for detail, write-specific for create):</p>
+      <pre><code>def get_serializer_class(self):
+    if self.action == 'list':
+        return ArticleListSerializer
+    elif self.action == 'create':
+        return ArticleCreateSerializer
+    return ArticleDetailSerializer</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-20</span>
+      <span class="q-text">What is perform_create() and why override it?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>perform_create()</code> is called when a new object is saved via a <code>CreateAPIView</code> or <code>ModelViewSet</code>. Override it to inject additional data (like the current user) before saving:</p>
+      <pre><code>def perform_create(self, serializer):
+    serializer.save(author=self.request.user)</code></pre>
+    </div>
+  </div>
+
+  <!-- ── AUTHENTICATION ── -->
+  <div class="cat-divider"><span class="cat-label cat-drf">◈ Authentication &amp; Permissions</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-21</span>
+      <span class="q-text">What authentication methods does DRF support?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><strong>SessionAuthentication</strong> — Uses Django's session framework (for browser clients)</li>
+        <li><strong>BasicAuthentication</strong> — HTTP Basic Auth (username:password in header); only for dev/HTTPS</li>
+        <li><strong>TokenAuthentication</strong> — Static token per user; simple but not refreshable</li>
+        <li><strong>JWT</strong> (via <code>djangorestframework-simplejwt</code>) — Access + refresh tokens; stateless</li>
+        <li><strong>OAuth2</strong> (via <code>django-oauth-toolkit</code>) — Third-party auth flows</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-22</span>
+      <span class="q-text">How does JWT authentication work in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Using <code>djangorestframework-simplejwt</code>:</p>
+      <pre><code># settings.py
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ]
+}
+
+# urls.py
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+path('api/token/', TokenObtainPairView.as_view()),
+path('api/token/refresh/', TokenRefreshView.as_view()),</code></pre>
+      <p>Client POSTs credentials → receives <code>access</code> token (short-lived) + <code>refresh</code> token → sends <code>Authorization: Bearer &lt;access&gt;</code> with each request.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-23</span>
+      <span class="q-text">What is the difference between authentication and authorization in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><strong>Authentication</strong> — Identifies WHO the user is (validates token/session). Runs before permissions.</li>
+        <li><strong>Authorization/Permissions</strong> — Determines WHAT the authenticated user is allowed to do.</li>
+      </ul>
+      <p>Even unauthenticated users can be permitted to access certain views (e.g., public endpoints with <code>AllowAny</code>).</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-24</span>
+      <span class="q-text">What built-in permission classes does DRF provide?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>AllowAny</code> — No restrictions</li>
+        <li><code>IsAuthenticated</code> — Must be logged in</li>
+        <li><code>IsAdminUser</code> — Must be a staff user</li>
+        <li><code>IsAuthenticatedOrReadOnly</code> — Authenticated for write, anonymous for read</li>
+        <li><code>DjangoModelPermissions</code> — Maps to Django's model-level permissions</li>
+        <li><code>DjangoObjectPermissions</code> — Object-level permissions</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-25</span>
+      <span class="q-text">How do you write a custom permission class in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>from rest_framework.permissions import BasePermission
+
+class IsOwnerOrReadOnly(BasePermission):
+    def has_object_permission(self, request, view, obj):
+        if request.method in SAFE_METHODS:
+            return True
+        return obj.author == request.user</code></pre>
+      <div class="tip-box">💡 <code>has_permission()</code> runs on every request; <code>has_object_permission()</code> runs only when the object is retrieved via <code>get_object()</code>.</div>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-26</span>
+      <span class="q-text">How does DRF Token Authentication work?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Each User has one Token stored in the DB. The client includes it in the header: <code>Authorization: Token &lt;your_token&gt;</code>. DRF looks up the token, finds the user, and sets <code>request.user</code>.</p>
+      <pre><code># Generate token for user
+from rest_framework.authtoken.models import Token
+token, _ = Token.objects.get_or_create(user=user)</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-27</span>
+      <span class="q-text">What is the difference between Token and JWT authentication?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><strong>Token Auth</strong> — Stored in DB; revocable; requires DB lookup on every request; one token per user</li>
+        <li><strong>JWT</strong> — Stateless (no DB lookup); self-contained; access+refresh pattern; must implement a blacklist for revocation</li>
+      </ul>
+      <p>JWT scales better for distributed systems; Token auth is simpler to implement and reason about.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-28</span>
+      <span class="q-text">How do you write a custom authentication class in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>from rest_framework.authentication import BaseAuthentication
+from rest_framework.exceptions import AuthenticationFailed
+
+class APIKeyAuthentication(BaseAuthentication):
+    def authenticate(self, request):
+        api_key = request.headers.get('X-API-Key')
+        if not api_key:
+            return None
+        try:
+            key_obj = APIKey.objects.get(key=api_key, is_active=True)
+            return (key_obj.user, key_obj)
+        except APIKey.DoesNotExist:
+            raise AuthenticationFailed('Invalid API key')</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-29</span>
+      <span class="q-text">How do you set authentication/permission globally vs per-view in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><strong>Globally</strong> in settings:</p>
+      <pre><code>REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': ['rest_framework_simplejwt.authentication.JWTAuthentication'],
+    'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.IsAuthenticated'],
+}</code></pre>
+      <p><strong>Per-view override:</strong></p>
+      <pre><code>class PublicListView(ListAPIView):
+    permission_classes = [AllowAny]</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-30</span>
+      <span class="q-text">What is CORS and how do you handle it in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>CORS (Cross-Origin Resource Sharing) is a browser security mechanism that restricts requests from different origins. To allow your DRF API to be called from a frontend on a different domain:</p>
+      <pre><code># pip install django-cors-headers
+INSTALLED_APPS += ['corsheaders']
+MIDDLEWARE.insert(0, 'corsheaders.middleware.CorsMiddleware')
+CORS_ALLOWED_ORIGINS = ['https://myfrontend.com']
+# or for development: CORS_ALLOW_ALL_ORIGINS = True</code></pre>
+    </div>
+  </div>
+
+  <!-- ── THROTTLING, PAGINATION, FILTERING ── -->
+  <div class="cat-divider"><span class="cat-label cat-drf">◈ Throttling, Pagination &amp; Filtering</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-31</span>
+      <span class="q-text">What is throttling in DRF and what classes are available?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Throttling limits the rate of API requests to prevent abuse. Built-in classes:</p>
+      <ul>
+        <li><code>AnonRateThrottle</code> — Limits anonymous users (by IP)</li>
+        <li><code>UserRateThrottle</code> — Limits authenticated users</li>
+        <li><code>ScopedRateThrottle</code> — Per-view rate limits using <code>throttle_scope</code></li>
+      </ul>
+      <pre><code>REST_FRAMEWORK = {
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': '100/day',
+        'user': '1000/day',
+    }
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-32</span>
+      <span class="q-text">How do you write a custom throttle class in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>from rest_framework.throttling import BaseThrottle
+import time
+
+class BurstRateThrottle(BaseThrottle):
+    def allow_request(self, request, view):
+        # custom logic — check rate from cache
+        return True
+
+    def wait(self):
+        return 60  # seconds to wait</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-33</span>
+      <span class="q-text">What pagination classes does DRF provide?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>PageNumberPagination</code> — <code>?page=2&page_size=10</code></li>
+        <li><code>LimitOffsetPagination</code> — <code>?limit=10&offset=20</code></li>
+        <li><code>CursorPagination</code> — Cursor-based for large/real-time datasets; more efficient than offset-based</li>
+      </ul>
+      <pre><code>class StandardPagination(PageNumberPagination):
+    page_size = 10
+    page_size_query_param = 'page_size'
+    max_page_size = 100</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-34</span>
+      <span class="q-text">What is the difference between PageNumberPagination and CursorPagination?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><strong>PageNumberPagination</strong> — Offset-based (<code>OFFSET/LIMIT</code> SQL). Easy to implement but slow for large offsets (DB must scan rows).</li>
+        <li><strong>CursorPagination</strong> — Encodes position as an opaque cursor. Uses indexed field for filtering, no SQL offset. Efficient for large datasets and real-time feeds.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-35</span>
+      <span class="q-text">How do you implement filtering in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>DRF supports several filtering backends:</p>
+      <ul>
+        <li><code>SearchFilter</code> — <code>?search=django</code> (case-insensitive substring)</li>
+        <li><code>OrderingFilter</code> — <code>?ordering=-created_at</code></li>
+        <li><code>DjangoFilterBackend</code> (django-filter) — Exact/range filters via <code>FilterSet</code></li>
+      </ul>
+      <pre><code>class ArticleViewSet(viewsets.ModelViewSet):
+    filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
+    filterset_fields = ['status', 'author']
+    search_fields = ['title', 'body']
+    ordering_fields = ['created_at', 'title']</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-36</span>
+      <span class="q-text">How do you create a custom FilterSet with django-filter?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>import django_filters
+from .models import Article
+
+class ArticleFilter(django_filters.FilterSet):
+    created_after = django_filters.DateFilter(field_name='created_at', lookup_expr='gte')
+    created_before = django_filters.DateFilter(field_name='created_at', lookup_expr='lte')
+
+    class Meta:
+        model = Article
+        fields = ['status', 'author', 'created_after', 'created_before']</code></pre>
+    </div>
+  </div>
+
+  <!-- ── ADVANCED SERIALIZERS ── -->
+  <div class="cat-divider"><span class="cat-label cat-drf">◈ Advanced Serializers &amp; Fields</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-37</span>
+      <span class="q-text">What are the different relation field types in DRF serializers?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>PrimaryKeyRelatedField</code> — Represents relation by PK (default for ModelSerializer)</li>
+        <li><code>StringRelatedField</code> — Uses <code>__str__()</code> of related object (read-only)</li>
+        <li><code>SlugRelatedField</code> — Represents by a specific field (e.g., slug)</li>
+        <li><code>HyperlinkedRelatedField</code> — URL representation</li>
+        <li>Nested serializer — Full object representation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-38</span>
+      <span class="q-text">How do you handle Many=True in serializers?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Pass <code>many=True</code> to serialize a QuerySet or list of objects:</p>
+      <pre><code># In a view:
+articles = Article.objects.all()
+serializer = ArticleSerializer(articles, many=True)
+return Response(serializer.data)
+
+# Or use get_serializer:
+serializer = self.get_serializer(self.get_queryset(), many=True)</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-39</span>
+      <span class="q-text">How do you handle partial updates (PATCH) with serializers?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Pass <code>partial=True</code> to allow updating a subset of fields without requiring all required fields:</p>
+      <pre><code>serializer = ArticleSerializer(article, data=request.data, partial=True)
+if serializer.is_valid():
+    serializer.save()</code></pre>
+      <p><code>ModelViewSet</code> handles this automatically in the <code>partial_update</code> action (PATCH).</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-40</span>
+      <span class="q-text">How do you pass extra context to a serializer?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code># Pass context when instantiating:
+serializer = ArticleSerializer(
+    article, 
+    context={'request': request, 'user': request.user}
+)
+
+# Access in serializer:
+def get_is_liked(self, obj):
+    user = self.context['user']
+    return obj.likes.filter(pk=user.pk).exists()</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-41</span>
+      <span class="q-text">What is a HyperlinkedModelSerializer?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Instead of primary keys for relations, <code>HyperlinkedModelSerializer</code> uses URLs. It includes a <code>url</code> field and represents related objects as URLs:</p>
+      <pre><code>class ArticleSerializer(serializers.HyperlinkedModelSerializer):
+    class Meta:
+        model = Article
+        fields = ['url', 'title', 'author']</code></pre>
+      <p>Follows HATEOAS principles; requires a <code>request</code> in context to build absolute URLs.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-42</span>
+      <span class="q-text">How do you handle file uploads in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>class DocumentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Document
+        fields = ['id', 'file', 'title']
+
+# View must use MultiPartParser or FormParser
+class DocumentUploadView(CreateAPIView):
+    serializer_class = DocumentSerializer
+    parser_classes = [MultiPartParser, FormParser]</code></pre>
+      <p>Client must send multipart/form-data and include the file in the form.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-43</span>
+      <span class="q-text">What is to_representation() and to_internal_value() in serializers?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>to_representation(instance)</code> — Controls how an object is serialized to output (dict → JSON). Override to customize output format.</li>
+        <li><code>to_internal_value(data)</code> — Controls how incoming data is deserialized and validated. Override to customize parsing.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-44</span>
+      <span class="q-text">How do you write a custom field in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>class ColorField(serializers.Field):
+    def to_representation(self, value):
+        return '#%06x' % value  # int → hex color string
+
+    def to_internal_value(self, data):
+        return int(data.lstrip('#'), 16)  # hex string → int</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-45</span>
+      <span class="q-text">What is the difference between fields, read_only_fields, and extra_kwargs in ModelSerializer?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>fields</code> — Which fields to include (use <code>'__all__'</code> or a list)</li>
+        <li><code>read_only_fields</code> — List of fields that are read-only</li>
+        <li><code>extra_kwargs</code> — Dictionary to pass extra kwargs to specific fields without redefining them</li>
+      </ul>
+      <pre><code>class Meta:
+    model = Article
+    fields = '__all__'
+    read_only_fields = ['id', 'created_at']
+    extra_kwargs = {'password': {'write_only': True, 'min_length': 8}}</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-46</span>
+      <span class="q-text">How do you save data with relationships in a serializer (writable nested)?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>DRF does not auto-handle writable nested serializers. You must override <code>create()</code> and <code>update()</code>:</p>
+      <pre><code>def create(self, validated_data):
+    tags_data = validated_data.pop('tags')
+    article = Article.objects.create(**validated_data)
+    for tag in tags_data:
+        Tag.objects.create(article=article, **tag)
+    return article</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-47</span>
+      <span class="q-text">What is the purpose of validators list in a serializer field?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>from rest_framework.validators import UniqueValidator
+
+email = serializers.EmailField(
+    validators=[UniqueValidator(queryset=User.objects.all())]
+)</code></pre>
+      <p>DRF also provides <code>UniqueTogetherValidator</code> and <code>UniqueForDateValidator</code> for model-level constraints.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-48</span>
+      <span class="q-text">What is the Browsable API and how do you configure it?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>The Browsable API is DRF's built-in HTML interface that renders API endpoints in a browser with forms, authentication UI, and response preview. It uses the <code>BrowsableAPIRenderer</code>.</p>
+      <p>To disable in production:</p>
+      <pre><code>REST_FRAMEWORK = {
+    'DEFAULT_RENDERER_CLASSES': ['rest_framework.renderers.JSONRenderer']
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-49</span>
+      <span class="q-text">What are parsers and renderers in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><strong>Parsers</strong> — Parse incoming request body into Python data (JSONParser, MultiPartParser, FormParser)</li>
+        <li><strong>Renderers</strong> — Convert Python data into response format (JSONRenderer, BrowsableAPIRenderer, XMLRenderer)</li>
+      </ul>
+      <p>Content negotiation uses the <code>Content-Type</code> header for parsing and <code>Accept</code> header for rendering.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-50</span>
+      <span class="q-text">How do you write a custom renderer in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>import csv
+from rest_framework.renderers import BaseRenderer
+
+class CSVRenderer(BaseRenderer):
+    media_type = 'text/csv'
+    format = 'csv'
+
+    def render(self, data, accepted_media_type=None, renderer_context=None):
+        # Convert data to CSV string
+        import io
+        output = io.StringIO()
+        writer = csv.DictWriter(output, fieldnames=data[0].keys())
+        writer.writeheader()
+        writer.writerows(data)
+        return output.getvalue()</code></pre>
+    </div>
+  </div>
+
+  <!-- ── ERROR HANDLING, VERSIONING ── -->
+  <div class="cat-divider"><span class="cat-label cat-drf">◈ Error Handling &amp; Versioning</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-51</span>
+      <span class="q-text">What are DRF's exception handling mechanisms?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>DRF provides built-in exceptions that return appropriate HTTP status codes: <code>ValidationError (400)</code>, <code>AuthenticationFailed (401)</code>, <code>NotAuthenticated (401)</code>, <code>PermissionDenied (403)</code>, <code>NotFound (404)</code>, <code>MethodNotAllowed (405)</code>, <code>Throttled (429)</code>.</p>
+      <p>All DRF exceptions subclass <code>APIException</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-52</span>
+      <span class="q-text">How do you write a custom exception handler in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>from rest_framework.views import exception_handler
+
+def custom_exception_handler(exc, context):
+    response = exception_handler(exc, context)
+    if response is not None:
+        response.data = {
+            'status': 'error',
+            'message': response.data,
+            'code': response.status_code,
+        }
+    return response
+
+# settings.py
+REST_FRAMEWORK = {'EXCEPTION_HANDLER': 'myapp.utils.custom_exception_handler'}</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-53</span>
+      <span class="q-text">What API versioning strategies does DRF support?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>URLPathVersioning</code> — <code>/api/v1/articles/</code></li>
+        <li><code>NamespaceVersioning</code> — URL namespace: <code>v1:articles-list</code></li>
+        <li><code>QueryParameterVersioning</code> — <code>/api/articles/?version=v1</code></li>
+        <li><code>AcceptHeaderVersioning</code> — <code>Accept: application/json; version=1.0</code></li>
+        <li><code>HostNameVersioning</code> — <code>v1.api.example.com</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-54</span>
+      <span class="q-text">How do you handle API versioning with different serializers?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>def get_serializer_class(self):
+    if self.request.version == 'v2':
+        return ArticleV2Serializer
+    return ArticleV1Serializer</code></pre>
+      <p>Access current version via <code>request.version</code> in any view or serializer context.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-55</span>
+      <span class="q-text">What is the HTTP status module in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>rest_framework.status</code> provides named constants for HTTP status codes, making code more readable and self-documenting:</p>
+      <pre><code>from rest_framework import status
+return Response(data, status=status.HTTP_201_CREATED)
+return Response({'error': 'msg'}, status=status.HTTP_400_BAD_REQUEST)
+return Response(status=status.HTTP_204_NO_CONTENT)</code></pre>
+    </div>
+  </div>
+
+  <!-- ── TESTING ── -->
+  <div class="cat-divider"><span class="cat-label cat-drf">◈ Testing DRF APIs</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-56</span>
+      <span class="q-text">How do you test DRF APIs?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>DRF provides <code>APIClient</code> (extends Django's test Client) and <code>APIRequestFactory</code>:</p>
+      <pre><code>from rest_framework.test import APITestCase, APIClient
+from rest_framework import status
+
+class ArticleTest(APITestCase):
+    def test_create_article(self):
+        self.client.force_authenticate(user=self.user)
+        data = {'title': 'Test', 'body': 'Content'}
+        response = self.client.post('/api/articles/', data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-57</span>
+      <span class="q-text">What is force_authenticate() and when do you use it?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>force_authenticate(user)</code> bypasses authentication entirely — great for testing view behavior without needing valid tokens:</p>
+      <pre><code>self.client.force_authenticate(user=self.admin_user)
+response = self.client.delete(f'/api/articles/{article.pk}/')
+self.assertEqual(response.status_code, 204)</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-58</span>
+      <span class="q-text">What is the difference between APIClient and APIRequestFactory?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>APIClient</code> — Full test client; runs the entire view pipeline including URL routing and middleware. Returns a Django response.</li>
+        <li><code>APIRequestFactory</code> — Creates request objects to pass directly to views. Bypasses routing/middleware. Faster for unit testing individual views.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-59</span>
+      <span class="q-text">How do you test JWT authentication in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>from rest_framework_simplejwt.tokens import RefreshToken
+
+class JWTTest(APITestCase):
+    def setUp(self):
+        self.user = User.objects.create_user('ali', password='pass')
+        refresh = RefreshToken.for_user(self.user)
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {refresh.access_token}')
+
+    def test_protected_endpoint(self):
+        response = self.client.get('/api/profile/')
+        self.assertEqual(response.status_code, 200)</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-60</span>
+      <span class="q-text">How do you test DRF throttling?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Temporarily lower throttle rates and verify 429 responses:</p>
+      <pre><code>from django.test.utils import override_settings
+
+@override_settings(REST_FRAMEWORK={
+    'DEFAULT_THROTTLE_CLASSES': ['rest_framework.throttling.AnonRateThrottle'],
+    'DEFAULT_THROTTLE_RATES': {'anon': '2/minute'},
+})
+def test_throttle(self):
+    for _ in range(2):
+        self.client.get('/api/articles/')
+    response = self.client.get('/api/articles/')
+    self.assertEqual(response.status_code, 429)</code></pre>
+    </div>
+  </div>
+
+  <!-- ── ADVANCED DRF ── -->
+  <div class="cat-divider"><span class="cat-label cat-drf">◈ Advanced &amp; Production DRF</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-61</span>
+      <span class="q-text">What is the difference between APIView and GenericAPIView?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>APIView</code> — Bare CBV with DRF request/response, authentication, permissions. No built-in queryset or serializer handling.</li>
+        <li><code>GenericAPIView</code> — Extends APIView with queryset, serializer_class, pagination, filtering support. Base for all generic views.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-62</span>
+      <span class="q-text">What are the generic view mixins in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>DRF mixins in <code>rest_framework.mixins</code>:</p>
+      <ul>
+        <li><code>ListModelMixin</code> — <code>list()</code></li>
+        <li><code>CreateModelMixin</code> — <code>create()</code></li>
+        <li><code>RetrieveModelMixin</code> — <code>retrieve()</code></li>
+        <li><code>UpdateModelMixin</code> — <code>update()</code> + <code>partial_update()</code></li>
+        <li><code>DestroyModelMixin</code> — <code>destroy()</code></li>
+      </ul>
+      <p>Combine with <code>GenericAPIView</code> to build custom views with only needed actions.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-63</span>
+      <span class="q-text">How do you implement search with PostgreSQL full-text search in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>from django.contrib.postgres.search import SearchVector, SearchQuery
+
+class ArticleViewSet(viewsets.ModelViewSet):
+    def get_queryset(self):
+        qs = Article.objects.all()
+        q = self.request.query_params.get('q')
+        if q:
+            qs = qs.annotate(
+                search=SearchVector('title', 'body')
+            ).filter(search=SearchQuery(q))
+        return qs</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-64</span>
+      <span class="q-text">How do you optimize DRF API performance?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li>Use <code>select_related</code>/<code>prefetch_related</code> in <code>get_queryset()</code></li>
+        <li>Use <code>only()</code>/<code>defer()</code> to fetch only needed fields</li>
+        <li>Enable caching at view level with <code>@cache_page</code> or ETag support</li>
+        <li>Use cursor-based pagination for large datasets</li>
+        <li>Use <code>values()</code> or <code>values_list()</code> instead of full model instances when you don't need model methods</li>
+        <li>Compress responses with gzip middleware</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-65</span>
+      <span class="q-text">What is content negotiation in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Content negotiation is the process by which DRF selects the appropriate parser or renderer based on the request headers. The <code>Accept</code> header determines output format; the <code>Content-Type</code> header determines how incoming data is parsed. DRF uses <code>DefaultContentNegotiation</code> by default.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-66</span>
+      <span class="q-text">What is API caching in DRF and how do you implement it?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>from django.utils.decorators import method_decorator
+from django.views.decorators.cache import cache_page
+
+class ArticleListView(ListAPIView):
+    @method_decorator(cache_page(60*15))
+    def dispatch(self, *args, **kwargs):
+        return super().dispatch(*args, **kwargs)</code></pre>
+      <p>For conditional caching, use ETags with <code>django-rest-framework-extensions</code> or implement <code>If-None-Match</code> / <code>If-Modified-Since</code> headers manually.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-67</span>
+      <span class="q-text">What is drf-spectacular and how do you document your API?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>drf-spectacular</code> generates OpenAPI 3.0 schema from DRF views/serializers. Provides Swagger UI and ReDoc views.</p>
+      <pre><code># settings.py
+INSTALLED_APPS += ['drf_spectacular']
+REST_FRAMEWORK = {'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema'}
+
+# urls.py
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+path('api/schema/', SpectacularAPIView.as_view()),
+path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema')),</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-68</span>
+      <span class="q-text">How do you extend JWT with custom claims?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+
+class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
+    @classmethod
+    def get_token(cls, user):
+        token = super().get_token(user)
+        token['email'] = user.email
+        token['role'] = user.profile.role
+        return token</code></pre>
+      <p>Register in settings: <code>SIMPLE_JWT = {'TOKEN_OBTAIN_SERIALIZER': 'myapp.serializers.MyTokenObtainPairSerializer'}</code></p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-69</span>
+      <span class="q-text">What are signals in DRF context and how do they integrate?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>DRF uses regular Django signals. A common pattern is generating auth tokens on user creation:</p>
+      <pre><code>from django.db.models.signals import post_save
+from rest_framework.authtoken.models import Token
+
+@receiver(post_save, sender=settings.AUTH_USER_MODEL)
+def create_auth_token(sender, instance=None, created=False, **kwargs):
+    if created:
+        Token.objects.create(user=instance)</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-70</span>
+      <span class="q-text">What are the HTTP methods and their DRF/REST meanings?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><strong>GET</strong> — Retrieve resource(s). Safe and idempotent.</li>
+        <li><strong>POST</strong> — Create a new resource. Not idempotent.</li>
+        <li><strong>PUT</strong> — Full replacement update. Idempotent.</li>
+        <li><strong>PATCH</strong> — Partial update. Idempotent.</li>
+        <li><strong>DELETE</strong> — Remove resource. Idempotent.</li>
+        <li><strong>HEAD</strong> — Like GET but without response body.</li>
+        <li><strong>OPTIONS</strong> — Returns allowed methods (CORS preflight).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-71</span>
+      <span class="q-text">What are the common HTTP status codes used in REST APIs?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><strong>200 OK</strong> — Successful GET/PUT/PATCH</li>
+        <li><strong>201 Created</strong> — Successful POST</li>
+        <li><strong>204 No Content</strong> — Successful DELETE</li>
+        <li><strong>400 Bad Request</strong> — Validation error</li>
+        <li><strong>401 Unauthorized</strong> — Not authenticated</li>
+        <li><strong>403 Forbidden</strong> — Authenticated but not authorized</li>
+        <li><strong>404 Not Found</strong> — Resource doesn't exist</li>
+        <li><strong>429 Too Many Requests</strong> — Throttled</li>
+        <li><strong>500 Internal Server Error</strong> — Unhandled exception</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-72</span>
+      <span class="q-text">How do you implement role-based access control (RBAC) in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>class IsEditorOrReadOnly(BasePermission):
+    def has_permission(self, request, view):
+        if request.method in SAFE_METHODS:
+            return True
+        return request.user.groups.filter(name='Editors').exists()
+
+# Apply per viewset:
+permission_classes = [IsAuthenticated, IsEditorOrReadOnly]</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-73</span>
+      <span class="q-text">What is object-level permission and how does DRF handle it?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Object-level permissions run when <code>self.get_object()</code> is called and check whether the requesting user can act on a specific instance. Override <code>has_object_permission(self, request, view, obj)</code> in your permission class.</p>
+      <div class="tip-box">💡 Object-level permissions are NOT checked for list views because no individual object is retrieved. Apply additional filtering in <code>get_queryset()</code> for list access control.</div>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-74</span>
+      <span class="q-text">How do you implement API key authentication in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Create a model for API keys and a custom authentication class:</p>
+      <pre><code>class APIKey(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    key = models.CharField(max_length=64, unique=True)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)</code></pre>
+      <p>Then implement <code>BaseAuthentication</code> to look up the key from <code>request.headers['X-API-Key']</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-75</span>
+      <span class="q-text">What is the difference between PUT and PATCH in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><strong>PUT</strong> — Full update; all required fields must be included in the request body. Maps to <code>update()</code> in UpdateModelMixin.</li>
+        <li><strong>PATCH</strong> — Partial update; only include fields you want to change. Maps to <code>partial_update()</code> which calls <code>update(partial=True)</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-76</span>
+      <span class="q-text">What is drf-yasg and how does it compare to drf-spectacular?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>drf-yasg</code> — Generates Swagger/OpenAPI 2.0. Older, widely used but limited to OAS 2.0.</li>
+        <li><code>drf-spectacular</code> — Generates OpenAPI 3.0 schema. Actively maintained, better support for modern DRF features (ViewSets, Enums, polymorphic types). Recommended for new projects.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-77</span>
+      <span class="q-text">How do you bulk create via DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>class BulkCreateView(CreateAPIView):
+    serializer_class = ArticleSerializer
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data, many=True)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)</code></pre>
+      <p>Note: <code>ModelSerializer</code> does not support bulk create by default; use <code>django-rest-framework-bulk</code> or override manually.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-78</span>
+      <span class="q-text">What is the purpose of the context in serializers?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>The context dict is passed to a serializer at instantiation time and contains extra information available in serializer methods. Generic views automatically pass <code>{'request': request, 'format': format, 'view': view}</code>. You can add custom data for method fields and validators.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-79</span>
+      <span class="q-text">How do you implement a search endpoint that returns results from multiple models?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>class GlobalSearchView(APIView):
+    def get(self, request):
+        q = request.query_params.get('q', '')
+        articles = ArticleSerializer(
+            Article.objects.filter(title__icontains=q)[:5], many=True
+        ).data
+        users = UserSerializer(
+            User.objects.filter(username__icontains=q)[:5], many=True
+        ).data
+        return Response({'articles': articles, 'users': users})</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-80</span>
+      <span class="q-text">What is the DRF settings object and what can you configure?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>The <code>REST_FRAMEWORK</code> dict in settings configures global defaults:</p>
+      <ul>
+        <li><code>DEFAULT_AUTHENTICATION_CLASSES</code></li>
+        <li><code>DEFAULT_PERMISSION_CLASSES</code></li>
+        <li><code>DEFAULT_PAGINATION_CLASS</code> + <code>PAGE_SIZE</code></li>
+        <li><code>DEFAULT_FILTER_BACKENDS</code></li>
+        <li><code>DEFAULT_THROTTLE_CLASSES</code> + <code>DEFAULT_THROTTLE_RATES</code></li>
+        <li><code>DEFAULT_RENDERER_CLASSES</code></li>
+        <li><code>EXCEPTION_HANDLER</code></li>
+        <li><code>DEFAULT_SCHEMA_CLASS</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── DRF SCENARIO / ADVANCED ── -->
+  <div class="cat-divider"><span class="cat-label cat-drf">◈ Real-world Scenarios</span><div class="cat-line"></div></div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-81</span>
+      <span class="q-text">How do you design a DRF API for a social feed with pagination?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Use <code>CursorPagination</code> ordered by <code>-created_at</code> for real-time feeds (prevents duplicate/missing items when new items are added):</p>
+      <pre><code>class FeedCursorPagination(CursorPagination):
+    ordering = '-created_at'
+    page_size = 20
+
+class FeedViewSet(ListAPIView):
+    pagination_class = FeedCursorPagination
+    def get_queryset(self):
+        following = self.request.user.following.all()
+        return Post.objects.filter(author__in=following)</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-82</span>
+      <span class="q-text">How do you handle soft delete in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>class ArticleViewSet(ModelViewSet):
+    def perform_destroy(self, instance):
+        instance.deleted_at = timezone.now()
+        instance.save()
+        # Don't call instance.delete()
+
+    def get_queryset(self):
+        return Article.objects.filter(deleted_at__isnull=True)</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-83</span>
+      <span class="q-text">What is the difference between ModelViewSet and a manual APIView for the same endpoint?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>ModelViewSet</code> reduces boilerplate dramatically by auto-implementing CRUD via mixins. Manual <code>APIView</code> gives total control over logic per HTTP method but requires writing more code. Use <code>ModelViewSet</code> for standard CRUD; use <code>APIView</code> when business logic significantly deviates from standard patterns.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-84</span>
+      <span class="q-text">How do you implement two-factor authentication (2FA) with DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Typical flow:</p>
+      <ol>
+        <li>User logs in → receives partial token (not fully authenticated)</li>
+        <li>Server sends OTP via email/SMS</li>
+        <li>User submits OTP to <code>/api/verify-otp/</code></li>
+        <li>Server validates OTP → issues full JWT access token</li>
+      </ol>
+      <p>Libraries: <code>django-two-factor-auth</code>, <code>django-otp</code>, or implement TOTP with <code>pyotp</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-85</span>
+      <span class="q-text">How do you build a DRF API with multi-tenancy?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Two common approaches:</p>
+      <ul>
+        <li><strong>Shared schema</strong> — Add a <code>tenant</code> ForeignKey to models; filter all querysets by <code>request.user.tenant</code> in <code>get_queryset()</code>.</li>
+        <li><strong>Separate schemas (PostgreSQL)</strong> — Use <code>django-tenants</code> to route each tenant to their own schema automatically.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-86</span>
+      <span class="q-text">How do you implement an audit log in a DRF API?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Options:</p>
+      <ul>
+        <li>Override <code>perform_create</code>/<code>perform_update</code>/<code>perform_destroy</code> in ViewSets to log changes</li>
+        <li>Use Django signals (<code>post_save</code>, <code>pre_delete</code>) to create audit records</li>
+        <li>Use <code>django-simple-history</code> or <code>django-auditlog</code> libraries</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-87</span>
+      <span class="q-text">How do you handle large CSV/Excel exports in DRF without blocking?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>For large exports:</p>
+      <ol>
+        <li>Client calls <code>POST /api/exports/</code> — creates an export job record, triggers a Celery task, returns <code>202 Accepted</code> with a job ID</li>
+        <li>Celery task generates file, saves to S3, updates job status</li>
+        <li>Client polls <code>GET /api/exports/{job_id}/</code> until <code>status: completed</code></li>
+        <li>Client downloads file from returned S3 URL</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-88</span>
+      <span class="q-text">What are ETag and conditional requests in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>ETags are tokens (hash of response) that allow conditional requests:</p>
+      <ul>
+        <li>Client stores <code>ETag</code> from first response</li>
+        <li>Next request includes <code>If-None-Match: &lt;etag&gt;</code></li>
+        <li>If resource unchanged → server returns <code>304 Not Modified</code> (no body)</li>
+      </ul>
+      <p>Use <code>djangorestframework-extensions</code> for easy ETag support.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-89</span>
+      <span class="q-text">How do you document custom @action endpoints for OpenAPI?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <pre><code>from drf_spectacular.utils import extend_schema
+
+@extend_schema(
+    summary='Publish an article',
+    responses={200: ArticleSerializer},
+    request=None
+)
+@action(detail=True, methods=['post'])
+def publish(self, request, pk=None):
+    ...</code></pre>
+      <p><code>drf-spectacular</code> auto-detects <code>@action</code> endpoints but <code>@extend_schema</code> gives full control over documentation.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-90</span>
+      <span class="q-text">What is the DRF serializer's run_validators() and when does it fire?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>run_validators()</code> is called during <code>is_valid()</code> and runs the validators defined in the serializer's <code>validators</code> list (e.g., <code>UniqueTogetherValidator</code>). Field-level validators (defined on individual fields) run before <code>run_validators()</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-91</span>
+      <span class="q-text">How do you prevent double-submit (idempotency) in DRF POST endpoints?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Implement idempotency keys:</p>
+      <ul>
+        <li>Client sends a unique <code>Idempotency-Key</code> header with each POST</li>
+        <li>Server caches the response keyed by the idempotency key (e.g., in Redis)</li>
+        <li>If same key is received again, return the cached response without re-processing</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-92</span>
+      <span class="q-text">What is DRF's SimpleRouter vs DefaultRouter?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><code>SimpleRouter</code> — Generates URLs for list and detail actions. No API root URL.</li>
+        <li><code>DefaultRouter</code> — Same as SimpleRouter plus an API root URL (<code>/</code>) that returns a response listing all registered endpoints. Recommended for most use cases.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-93</span>
+      <span class="q-text">How do you handle DRF in a microservices architecture?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li>Each service exposes its own DRF API with JWT authentication (shared secret or public key)</li>
+        <li>Service-to-service calls use <code>requests</code> library or an internal SDK with service tokens</li>
+        <li>Use an API Gateway (Kong, AWS API Gateway) for routing, auth, and rate limiting</li>
+        <li>Use async messaging (Celery + RabbitMQ, Kafka) for non-blocking inter-service communication</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-94</span>
+      <span class="q-text">What is the atomic request pattern in DRF?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Setting <code>ATOMIC_REQUESTS = True</code> in the database config wraps each HTTP request in a database transaction. If the view raises an unhandled exception, all DB changes are rolled back automatically.</p>
+      <pre><code>DATABASES = {
+    'default': {
+        ...
+        'ATOMIC_REQUESTS': True,
+    }
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-95</span>
+      <span class="q-text">How do you implement real-time notifications with DRF and Channels?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Architecture:</p>
+      <ol>
+        <li>Frontend opens WebSocket connection to a Django Channels consumer</li>
+        <li>Consumer authenticates user via JWT in the WebSocket handshake</li>
+        <li>User joins a channel group (e.g., <code>user_{user_id}</code>)</li>
+        <li>DRF API view or Celery task sends a message to the group via channel layer (Redis)</li>
+        <li>Consumer broadcasts the message to all connected WebSocket clients in the group</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-96</span>
+      <span class="q-text">What is a DRF Mixin and how is it different from a Django Mixin?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>A DRF mixin (in <code>rest_framework.mixins</code>) provides action implementations (<code>list</code>, <code>create</code>, etc.) designed to work with <code>GenericAPIView</code>. A Django mixin (e.g., <code>LoginRequiredMixin</code>) provides cross-cutting behavior for standard Django CBVs. They serve similar purposes but are not interchangeable.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-97</span>
+      <span class="q-text">How do you return different response structures for success vs error?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p>Implement a custom exception handler and a consistent response wrapper:</p>
+      <pre><code>def success_response(data, status=200):
+    return Response({'success': True, 'data': data}, status=status)
+
+def error_response(message, status=400):
+    return Response({'success': False, 'message': message}, status=status)</code></pre>
+      <p>Apply globally via a custom exception handler that wraps all error responses in the same envelope.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-98</span>
+      <span class="q-text">What is the DRF get_object() method and how does it relate to permissions?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <p><code>get_object()</code> retrieves the instance for detail views. It calls <code>check_object_permissions()</code> internally, triggering any <code>has_object_permission()</code> checks on all configured permission classes. Always call <code>super().get_object()</code> if overriding to ensure permissions are checked.</p>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-99</span>
+      <span class="q-text">How do you secure a DRF API against common vulnerabilities?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li><strong>Auth</strong>: Use JWT with short expiry; implement token blacklisting on logout</li>
+        <li><strong>Throttling</strong>: Rate limit all endpoints, especially auth</li>
+        <li><strong>Validation</strong>: Always validate and sanitize input via serializers</li>
+        <li><strong>HTTPS</strong>: Enforce SSL; never send tokens over HTTP</li>
+        <li><strong>CORS</strong>: Whitelist only trusted origins</li>
+        <li><strong>Sensitive data</strong>: Exclude sensitive fields using <code>write_only=True</code></li>
+        <li><strong>Mass assignment</strong>: Use explicit <code>fields</code> list, avoid <code>'__all__'</code> on write serializers</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-card" data-section="drf">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">R-100</span>
+      <span class="q-text">What are best practices for structuring a large DRF project?</span>
+      <span class="q-toggle drf-toggle">+</span>
+    </div>
+    <div class="qa-body">
+      <ul>
+        <li>Organize by domain, not technical type: <code>articles/</code>, <code>users/</code>, <code>orders/</code></li>
+        <li>Keep serializers, views, and URLs in separate files per app</li>
+        <li>Use a service layer for complex business logic (don't put it in views or serializers)</li>
+        <li>Global settings: auth, permissions, pagination, throttling in <code>REST_FRAMEWORK</code></li>
+        <li>Version your API from day one (URLPathVersioning)</li>
+        <li>Use <code>drf-spectacular</code> for auto-generated OpenAPI 3.0 docs</li>
+        <li>Write tests for every endpoint using <code>APITestCase</code></li>
+        <li>Use <code>select_related</code>/<code>prefetch_related</code> in every <code>get_queryset</code></li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- end drf section -->
+
+</main>
+
+<footer>
+  <p>200 Questions · Django &amp; Django REST Framework Interview Masterclass · 2026 Edition</p>
+  <p style="margin-top:6px;font-size:11px;color:#4a6080">Click any question to expand the answer · Use tabs to switch between sections</p>
+</footer>
+
+<script>
+  function toggle(header) {
+    const card = header.parentElement;
+    card.classList.toggle('open');
+  }
+
+  function showSection(name, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('section-' + name).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active-django', 'active-drf');
+    });
+    btn.classList.add('active-' + name);
+  }
+
+  function toggleAll(section, open) {
+    document.querySelectorAll(`.qa-card[data-section="${section}"]`).forEach(card => {
+      if (open) card.classList.add('open');
+      else card.classList.remove('open');
+    });
+  }
+</script>
+</body>
+</html>
