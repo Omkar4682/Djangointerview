@@ -1,4 +1,4 @@
-# Django & Django REST Framework Interview Questions 
+# Django & Django REST Framework Interview preparation 
 
 A comprehensive interview preparation resource containing 200 carefully curated Django and Django REST Framework interview questions and answers.
 
